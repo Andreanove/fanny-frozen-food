@@ -14,7 +14,7 @@
       href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap"
       rel="stylesheet"
     />
-    <style href="assets/style.css"></style>
+    <link rel="stylesheet" href="assets/style.css" />
   </head>
   <body>
     <svg width="0" height="0" style="position: absolute">
@@ -39,9 +39,6 @@
               ><svg style="color: var(--blue)"><use href="#fl" /></svg></i
             >Fanny Frozen Food
           </div>
-          <button class="link" id="tabAdmin" aria-pressed="false">
-            Simulasi admin
-          </button>
           <button class="cartbtn" id="openCart" aria-label="Buka keranjang">
             Keranjang <b id="cnt">0</b>
           </button>
@@ -119,48 +116,6 @@
         <button id="floatBtn">
           <span id="fTxt"></span><em id="fTot"></em>
         </button>
-      </div>
-    </main>
-
-    <main id="admin" hidden>
-      <div class="wrap">
-        <div class="banner">
-          Ini simulasi halaman admin yang berjalan di laptop. Ubah barang, lalu
-          klik Publikasikan. Katalog pembeli baru berubah setelah
-          dipublikasikan, sama seperti kondisi aslinya.
-        </div>
-        <div class="box">
-          <h2>Tambah barang baru</h2>
-          <div class="aform">
-            <input id="nName" placeholder="Nama barang" /><select
-              id="nCat"
-            ></select
-            ><input
-              id="nPrice"
-              type="number"
-              min="0"
-              step="500"
-              placeholder="Harga (Rp)"
-            />
-          </div>
-          <div class="drop" id="drop" tabindex="0" role="button">
-            Seret foto ke sini atau klik untuk memilih
-          </div>
-          <input type="file" id="file" accept="image/*" hidden />
-          <p class="note" style="margin-top: 8px">
-            Aslinya foto otomatis dikecilkan, diubah ke WebP, dan data lokasinya
-            dibuang.
-          </p>
-          <button class="btn" id="add2">Simpan barang</button>
-        </div>
-        <div class="box">
-          <h2>Daftar barang</h2>
-          <div id="alist"></div>
-        </div>
-        <div class="pub" id="pub" hidden>
-          <span id="pubTxt"></span
-          ><button class="btn" id="publish">Publikasikan</button>
-        </div>
       </div>
     </main>
 

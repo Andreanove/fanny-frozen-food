@@ -1,5 +1,83 @@
-{
-    {
-        "id": 2
-    },
-}
+[
+  {
+    "id": "1",
+    "nama": "Bakso Sapi 500g",
+    "kategori": "Bakso",
+    "harga": 38000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "2",
+    "nama": "Bakso Ayam 500g",
+    "kategori": "Bakso",
+    "harga": 32000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "3",
+    "nama": "Bakso Urat Isi 20",
+    "kategori": "Bakso",
+    "harga": 45000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "4",
+    "nama": "Nugget Ayam 500g",
+    "kategori": "Nugget",
+    "harga": 36000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "5",
+    "nama": "Nugget Stik 500g",
+    "kategori": "Nugget",
+    "harga": 34000,
+    "foto": "",
+    "tersedia": false,
+    "diarsipkan": false
+  },
+  {
+    "id": "6",
+    "nama": "Sosis Sapi Isi 10",
+    "kategori": "Sosis",
+    "harga": 28000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "7",
+    "nama": "Sosis Ayam Jumbo",
+    "kategori": "Sosis",
+    "harga": 31000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "8",
+    "nama": "Dimsum Ayam Isi 10",
+    "kategori": "Dimsum",
+    "harga": 30000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "9",
+    "nama": "Dimsum Udang Isi 10",
+    "kategori": "Dimsum",
+    "harga": 42000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  }
+]
