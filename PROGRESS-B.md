@@ -1,0 +1,74 @@
+# PROGRESS-B.md — Roadmap & Pelacak Belajar Orang B (`Fanny Frozen Food`)
+
+> File ini adalah **peta milestone sekaligus memori progres belajar Rust dari 0** khusus **Orang B** pada proyek **Fanny Frozen Food**.
+>
+> **Aturan untuk AI Mentor:** Baca file ini di awal setiap sesi. Kerjakan **hanya 1 langkah mikro** pada satu waktu. Mulai `V.1`, langkah baru dianggap selesai jika lolos **Done Check** dan **`cargo clippy --all-targets --all-features -- -D warnings`**.
+
+---
+
+## Status Saat Ini
+- **Versi aktif:** V.1 — Belajar Rust dari 0 & CRUD Dasar Axum
+- **Langkah aktif:** `1.1B` — Setup Proyek Cargo & Alur Kerja Rust
+- **Target berikutnya:** Membuat proyek Rust (`admin-app/`) dengan `cargo new`, memahami `Cargo.toml` (edition 2024), `src/main.rs`, `cargo check`, `cargo run`, dan `cargo clippy`.
+
+## Pelacak Konsep Rust (Orang B)
+| Konsep | Status | Catatan Pemahaman |
+| :--- | :--- | :--- |
+| Cargo (`new`, `check`, `run`, `test`, `clippy`) | Belum | Mulai di `1.1B` |
+| `struct`, `String` vs `&str`, `PathBuf` | Belum | Mulai di `1.2B` |
+| Serialisasi JSON (`serde`, `serde_json`) | Belum | Mulai di `1.2B` |
+| Error Handling (`Result`, `Option`, `match`, `?`) | Belum | Mulai di `1.2B` |
+| Ownership & Borrowing (`&T`, `&mut T`) | Belum | Mulai di `1.2B` |
+| Dasar Handler Axum (`Json`, `Path`, `StatusCode`) | Belum | Mulai di `1.4B` |
+| `Vec`, Iterator (`.iter()`, `.find()`, `.filter()`) | Belum | Mulai di `1.5B` |
+| Proses Sistem Dasar (`open` / `git status`) | Belum | Mulai di `3.2B` |
+
+---
+
+## V.0 — Finishing Frontend (Bagian Orang B)
+- [x] **0.9B Pemisahan Template Admin UI & File `products.json` Awal**
+  - **Target:** Pindahkan HTML/CSS/JS khusus halaman admin dari `index.html` ke folder `admin-ui/` (`index.html`, `admin.css`, `admin.js`). Buat file `products.json` berisi 5–9 barang contoh menggunakan kontrak resmi (`id`, `nama`, `kategori`, `harga`, `foto`, `tersedia`, `diarsipkan`).
+  - **Done Check:** Folder `admin-ui/` rapi terpisah dan `products.json` valid sesuai skema kontrak.
+
+---
+
+## V.1 — Belajar Rust dari 0 & CRUD Dasar Axum
+- [ ] **1.1B Setup Proyek Cargo & Alur Kerja Rust**
+  - **Target:** Buat proyek Rust (`admin-app/`) dengan `cargo new`, pahami `Cargo.toml` (edition 2024), `src/main.rs`, `cargo check`, `cargo run`, dan `cargo clippy`.
+  - **Konsep Rust:** Fungsi `main()`, makro `println!`, alur kompilasi Cargo.
+  - **Done Check:** `cargo run` mencetak pesan awal aplikasi dan `cargo clippy --all-targets --all-features -- -D warnings` lolos tanpa warning.
+
+- [ ] **1.2B Model Data `Product` & Baca/Tulis `products.json`**
+  - **Target:** Buat `struct Product` (7 field sesuai kontrak) dengan `serde` (`Serialize`, `Deserialize`), serta fungsi murni untuk membaca dan menyimpan `Vec<Product>` ke `products.json` tanpa `.unwrap()`.
+  - **Konsep Rust:** `struct`, `String` vs `&str`, `Path`/`PathBuf`, `Result`, `?`, `serde_json`.
+  - **Done Check:** Unit test (`cargo test`) berhasil membaca `products.json`, menambah 1 barang contoh, dan menyimpannya kembali + lolos `clippy -D warnings`.
+
+- [ ] **1.4B Fitur: Tampilkan Daftar & Tambah Barang (`GET` & `POST /api/products`)** *(dikerjakan setelah Orang A selesai `1.3A`)*
+  - **Target:** Di modul `src/products.rs`, buat handler Axum untuk mengambil daftar barang (`GET`) dan menambah barang baru (`POST` dengan validasi nama tidak kosong, harga > 0, dan `id` unik), lalu sambungkan ke form di `admin-ui/admin.js`.
+  - **Konsep Rust:** Handler Axum (`Json<T>`, `StatusCode`), validasi data.
+  - **Done Check:** Menambah barang lewat browser langsung memperbarui `products.json` + lolos `clippy -D warnings`.
+
+- [ ] **1.5B Fitur: Edit Harga, Status Tersedia/Habis, & Arsipkan (`PATCH /api/products/:id`)**
+  - **Target:** Buat handler untuk mengubah harga, toggle `tersedia`, dan toggle `diarsipkan` berdasarkan `id`. Kembalikan `404 Not Found` jika `id` tidak ditemukan.
+  - **Konsep Rust:** `Option<T>`, `Iterator::find`, *mutable borrowing* (`&mut`).
+  - **Done Check:** Perubahan dari daftar barang di browser tersimpan permanen ke `products.json` + lolos `clippy -D warnings`.
+
+---
+
+## V.2 — Fitur Pengelolaan Arsip
+- [ ] **2.3B Fitur: Tampilkan & Pulihkan Barang Tersembunyi (Arsip)**
+  - **Target:** Tambahkan filter/tab di `admin-ui` agar admin bisa melihat daftar barang dengan `diarsipkan: true` dan memulihkannya kembali (`diarsipkan: false`) lewat 1 klik.
+  - **Done Check:** Barang yang disembunyikan bisa dilihat di tab arsip dan dipulihkan kembali ke katalog aktif + lolos `clippy -D warnings`.
+
+---
+
+## V.3 — Utilitas Pengalaman Admin
+- [ ] **3.2B Fitur: Auto-Open Browser & Indikator Perubahan Git**
+  - **Target:** Gunakan crate `open` agar saat aplikasi dijalankan, browser otomatis membuka `http://localhost:3000`. Buat endpoint `GET /api/git-status` sederhana (membaca output `git status --porcelain`) agar banner *"Ada perubahan belum dipublikasikan"* tampil akurat.
+  - **Done Check:** Menjalankan aplikasi langsung membuka browser; banner muncul hanya saat `products.json` atau `images/` berubah + lolos `clippy -D warnings`.
+
+---
+
+## Catatan Sesi & Log Pemahaman (Orang B)
+- **2026-12-05:** Inisialisasi `AGENTS.md` dan `PROGRESS-B.md`. Fokus berikutnya: `0.9B`.
+- **2026-12-07:** Selesai `0.9B` — folder `admin-ui/` (`index.html`, `admin.css`, `admin.js`) terpisah rapi, field form sesuai kontrak `products.json`, dan 9 barang contoh tampil di browser. Fokus berikutnya: `1.1B`.

@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="color-scheme" content="light" />
+    <title>Admin — Fanny Frozen Food</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../assets/style.css" />
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute">
+      <symbol
+        id="fl"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+      >
+        <path
+          d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5"
+        />
+      </symbol>
+    </svg>
+
+    <!-- Header ringkas tanpa hero section -->
+    <div class="top admin-top">
+      <div class="wrap">
+        <div class="nav">
+          <div class="logo">
+            <i>
+              <svg style="color: var(--blue)"><use href="#fl" /></svg>
+            </i>
+            Fanny Frozen Food
+            <span class="badge-admin">Admin</span>
+          </div>
+          <div class="admin-actions">
+            <a href="../index.html" class="btn-ghost" target="_blank">
+              Lihat Katalog ↗
+            </a>
+            <button class="cartbtn" id="btnAdd" type="button">
+              + Tambah Barang
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <main id="admin">
+      <div class="wrap">
+        <!-- Ringkasan Stok -->
+        <section class="stats-grid" aria-label="Ringkasan stok">
+          <div class="stat-card">
+            <span>Total Barang</span>
+            <strong id="statTotal">0</strong>
+          </div>
+          <div class="stat-card">
+            <span>Stok Tersedia</span>
+            <strong id="statReady" class="text-ok">0</strong>
+          </div>
+          <div class="stat-card">
+            <span>Stok Habis</span>
+            <strong id="statEmpty" class="text-warn">0</strong>
+          </div>
+          <div class="stat-card">
+            <span>Kategori</span>
+            <strong id="statCat">0</strong>
+          </div>
+        </section>
+
+        <!-- Layout utama mengikuti index.html -->
+        <div class="shell">
+          <aside class="side">
+            <h2>Filter Status</h2>
+            <div class="chips" id="statusChips">
+              <button type="button" class="chip active" data-status="all">
+                Semua
+              </button>
+              <button type="button" class="chip" data-status="ready">
+                Tersedia
+              </button>
+              <button type="button" class="chip" data-status="empty">
+                Habis
+              </button>
+              <button type="button" class="chip" data-status="archived">
+                Arsip
+              </button>
+            </div>
+
+            <h2 style="margin-top: 20px">Kategori</h2>
+            <div class="chips" id="chips"></div>
+
+          </aside>
+
+          <section class="content">
+            <label class="search">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              >
+                <circle cx="11" cy="11" r="7" />
+                <path d="M20 20l-3.5-3.5" />
+              </svg>
+              <input
+                id="q"
+                type="search"
+                placeholder="Cari nama barang atau kategori..."
+                aria-label="Cari barang"
+              />
+            </label>
+
+            <div class="sec">
+              <h2 id="secT">Daftar Katalog</h2>
+              <small id="secN">0 item</small>
+            </div>
+
+            <!-- Tabel responsif / daftar item admin -->
+            <div class="table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Barang</th>
+                    <th>Kategori</th>
+                    <th>Harga</th>
+                    <th>Stok</th>
+                    <th style="text-align: right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="adminList"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <!-- Drawer Form Tambah / Edit Barang (menggunakan class .scrim & .panel dari style.css) -->
+    <div class="scrim" id="scrim"></div>
+    <aside class="panel" id="panel" aria-label="Form produk">
+      <div class="ph">
+        <h2 id="formTitle">Tambah Barang</h2>
+        <button class="x" id="closePanel" type="button" aria-label="Tutup">
+          ✕
+        </button>
+      </div>
+
+      <form id="productForm" class="admin-form">
+        <input type="hidden" id="prodId" />
+
+        <div class="field">
+          <label for="prodName">Nama Barang *</label>
+          <input
+            type="text"
+            id="prodName"
+            placeholder="Contoh: Sosis Bakar Jumbo 500g"
+            required
+          />
+        </div>
+
+          <div class="field">
+            <label for="prodCat">Kategori *</label>
+            <select id="prodCat" required>
+              <option value="Bakso">Bakso</option>
+              <option value="Nugget">Nugget</option>
+              <option value="Sosis">Sosis</option>
+              <option value="Dimsum">Dimsum</option>
+            </select>
+          </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="prodPrice">Harga (Rp) *</label>
+            <input
+              type="number"
+              id="prodPrice"
+              min="0"
+              step="500"
+              placeholder="25000"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="prodStock">Status Stok</label>
+            <select id="prodStock">
+              <option value="ready">Tersedia</option>
+              <option value="empty">Habis</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="prodImg">URL Gambar / Path Aset</label>
+          <input
+            type="text"
+            id="prodImg"
+            placeholder="images/nama-file.webp (opsional)"
+          />
+        </div>
+
+
+        <div class="form-footer">
+          <button type="button" class="btn-ghost" id="btnCancel">Batal</button>
+          <button type="submit" class="cartbtn">Simpan Barang</button>
+        </div>
+      </form>
+    </aside>
+
+    <div class="toast" id="toast" role="status"></div>
+    <script src="admin.js"></script>
+  </body>
+</html>
