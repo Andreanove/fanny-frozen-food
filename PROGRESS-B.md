@@ -38,7 +38,7 @@
   - **Konsep Rust:** Fungsi `main()`, makro `println!`, alur kompilasi Cargo.
   - **Done Check:** `cargo run` mencetak pesan awal aplikasi dan `cargo clippy --all-targets --all-features -- -D warnings` lolos tanpa warning.
 
-- [ ] **1.2B Model Data `Product` & Baca/Tulis `products.json`**
+- [x] **1.2B Model Data `Product` & Baca/Tulis `products.json`**
   - **Target:** Buat `struct Product` (7 field sesuai kontrak) dengan `serde` (`Serialize`, `Deserialize`), serta fungsi murni untuk membaca dan menyimpan `Vec<Product>` ke `products.json` tanpa `.unwrap()`.
   - **Konsep Rust:** `struct`, `String` vs `&str`, `Path`/`PathBuf`, `Result`, `?`, `serde_json`.
   - **Done Check:** Unit test (`cargo test`) berhasil membaca `products.json`, menambah 1 barang contoh, dan menyimpannya kembali + lolos `clippy -D warnings`.
@@ -73,3 +73,4 @@
 - **2026-12-05:** Inisialisasi `AGENTS.md` dan `PROGRESS-B.md`. Fokus berikutnya: `0.9B`.
 - **2026-12-07:** Selesai `0.9B` — folder `admin-ui/` (`index.html`, `admin.css`, `admin.js`) terpisah rapi, field form sesuai kontrak `products.json`, dan 9 barang contoh tampil di browser. Fokus berikutnya: `1.1B`.
 - **2026-12-07:** Selesai `1.1B` — instalasi toolchain Rust (`1.100.1`) + MSVC linker beres, proyek `admin-app/` berjalan dan lolos `cargo check`, `cargo run`, serta `clippy -D warnings`. Fokus berikutnya: `1.2B`.
+- **2026-12-07:** Selesai 1.2B — struct Product (7 field sesuai kontrak), fungsi load_products & save_products memakai &Path dan operator ? tanpa .unwrap(), serta unit test baca-tambah-simpan JSON lolos cargo test dan clippy -D warnings. Fokus berikutnya: 1.4B.
