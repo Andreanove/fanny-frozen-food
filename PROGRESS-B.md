@@ -8,13 +8,13 @@
 
 ## Status Saat Ini
 - **Versi aktif:** V.1 — Belajar Rust dari 0 & CRUD Dasar Axum
-- **Langkah aktif:** `1.1B` — Setup Proyek Cargo & Alur Kerja Rust
-- **Target berikutnya:** Membuat proyek Rust (`admin-app/`) dengan `cargo new`, memahami `Cargo.toml` (edition 2024), `src/main.rs`, `cargo check`, `cargo run`, dan `cargo clippy`.
+- **Langkah aktif:** `1.2B` — Model Data `Product` & Baca/Tulis `products.json`
+- **Target berikutnya:** Membuat `struct Product` (7 field sesuai kontrak) dengan `serde` serta fungsi membaca dan menyimpan `Vec<Product>` ke `products.json` tanpa `.unwrap()`.
 
 ## Pelacak Konsep Rust (Orang B)
 | Konsep | Status | Catatan Pemahaman |
 | :--- | :--- | :--- |
-| Cargo (`new`, `check`, `run`, `test`, `clippy`) | Belum | Mulai di `1.1B` |
+| Cargo (`new`, `check`, `run`, `test`, `clippy`) | Lancar (`test` di `1.2B`) | Paham `Cargo.toml` (edition 2024), `main()`, `println!`, dan alur kompilasi Cargo |
 | `struct`, `String` vs `&str`, `PathBuf` | Belum | Mulai di `1.2B` |
 | Serialisasi JSON (`serde`, `serde_json`) | Belum | Mulai di `1.2B` |
 | Error Handling (`Result`, `Option`, `match`, `?`) | Belum | Mulai di `1.2B` |
@@ -33,7 +33,7 @@
 ---
 
 ## V.1 — Belajar Rust dari 0 & CRUD Dasar Axum
-- [ ] **1.1B Setup Proyek Cargo & Alur Kerja Rust**
+- [x] **1.1B Setup Proyek Cargo & Alur Kerja Rust**
   - **Target:** Buat proyek Rust (`admin-app/`) dengan `cargo new`, pahami `Cargo.toml` (edition 2024), `src/main.rs`, `cargo check`, `cargo run`, dan `cargo clippy`.
   - **Konsep Rust:** Fungsi `main()`, makro `println!`, alur kompilasi Cargo.
   - **Done Check:** `cargo run` mencetak pesan awal aplikasi dan `cargo clippy --all-targets --all-features -- -D warnings` lolos tanpa warning.
@@ -72,3 +72,4 @@
 ## Catatan Sesi & Log Pemahaman (Orang B)
 - **2026-12-05:** Inisialisasi `AGENTS.md` dan `PROGRESS-B.md`. Fokus berikutnya: `0.9B`.
 - **2026-12-07:** Selesai `0.9B` — folder `admin-ui/` (`index.html`, `admin.css`, `admin.js`) terpisah rapi, field form sesuai kontrak `products.json`, dan 9 barang contoh tampil di browser. Fokus berikutnya: `1.1B`.
+- **2026-12-07:** Selesai `1.1B` — instalasi toolchain Rust (`1.100.1`) + MSVC linker beres, proyek `admin-app/` berjalan dan lolos `cargo check`, `cargo run`, serta `clippy -D warnings`. Fokus berikutnya: `1.2B`.
