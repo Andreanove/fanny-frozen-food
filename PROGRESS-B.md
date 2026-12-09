@@ -8,19 +8,19 @@
 
 ## Status Saat Ini
 - **Versi aktif:** V.1 — Belajar Rust dari 0 & CRUD Dasar Axum
-- **Langkah aktif:** `1.2B` — Model Data `Product` & Baca/Tulis `products.json`
-- **Target berikutnya:** Membuat `struct Product` (7 field sesuai kontrak) dengan `serde` serta fungsi membaca dan menyimpan `Vec<Product>` ke `products.json` tanpa `.unwrap()`.
+- **Langkah aktif:** `1.5B` — Edit Harga, Status Tersedia/Habis, & Arsipkan
+- **Target berikutnya:** Buat handler `PATCH /api/products/:id` untuk memperbarui harga, `tersedia`, dan `diarsipkan`, lalu pastikan perubahan tersimpan di `products.json`.
 
 ## Pelacak Konsep Rust (Orang B)
 | Konsep | Status | Catatan Pemahaman |
 | :--- | :--- | :--- |
 | Cargo (`new`, `check`, `run`, `test`, `clippy`) | Lancar (`test` di `1.2B`) | Paham `Cargo.toml` (edition 2024), `main()`, `println!`, dan alur kompilasi Cargo |
-| `struct`, `String` vs `&str`, `PathBuf` | Belum | Mulai di `1.2B` |
-| Serialisasi JSON (`serde`, `serde_json`) | Belum | Mulai di `1.2B` |
-| Error Handling (`Result`, `Option`, `match`, `?`) | Belum | Mulai di `1.2B` |
-| Ownership & Borrowing (`&T`, `&mut T`) | Belum | Mulai di `1.2B` |
-| Dasar Handler Axum (`Json`, `Path`, `StatusCode`) | Belum | Mulai di `1.4B` |
-| `Vec`, Iterator (`.iter()`, `.find()`, `.filter()`) | Belum | Mulai di `1.5B` |
+| `struct`, `String` vs `&str`, `PathBuf` | Dasar dipakai (`1.2B`) | Model produk dan path file |
+| Serialisasi JSON (`serde`, `serde_json`) | Dasar dipakai (`1.2B`) | Baca/tulis `Vec<Product>` |
+| Error Handling (`Result`, `Option`, `match`, `?`) | Dasar dipakai (`1.2B`, `1.4B`) | Propagasi error file dan respons HTTP |
+| Ownership & Borrowing (`&T`, `&mut T`) | Dasar dipakai (`1.2B`, `1.4B`) | Referensi path/state dan data produk |
+| Dasar Handler Axum (`Json`, `Path`, `StatusCode`) | Dasar dipakai (`1.4B`) | GET/POST, payload JSON, validasi, dan status HTTP |
+| `Vec`, Iterator (`.iter()`, `.find()`, `.filter()`) | Mulai dipakai (`1.4B`) | Cari ID numerik terbesar untuk ID baru |
 | Proses Sistem Dasar (`open` / `git status`) | Belum | Mulai di `3.2B` |
 
 ---
@@ -43,10 +43,10 @@
   - **Konsep Rust:** `struct`, `String` vs `&str`, `Path`/`PathBuf`, `Result`, `?`, `serde_json`.
   - **Done Check:** Unit test (`cargo test`) berhasil membaca `products.json`, menambah 1 barang contoh, dan menyimpannya kembali + lolos `clippy -D warnings`.
 
-- [ ] **1.4B Fitur: Tampilkan Daftar & Tambah Barang (`GET` & `POST /api/products`)** *(dikerjakan setelah Orang A selesai `1.3A`)*
+- [x] **1.4B Fitur: Tampilkan Daftar & Tambah Barang (`GET` & `POST /api/products`)** *(dikerjakan setelah Orang A selesai `1.3A`)*
   - **Target:** Di modul `src/products.rs`, buat handler Axum untuk mengambil daftar barang (`GET`) dan menambah barang baru (`POST` dengan validasi nama tidak kosong, harga > 0, dan `id` unik), lalu sambungkan ke form di `admin-ui/admin.js`.
   - **Konsep Rust:** Handler Axum (`Json<T>`, `StatusCode`), validasi data.
-  - **Done Check:** Menambah barang lewat browser langsung memperbarui `products.json` + lolos `clippy -D warnings`.
+  - **Done Check:** GET/POST terhubung ke form, validasi nama dan harga aktif, barang baru tersimpan dengan ID baru di `products.json`, serta `cargo check`, `cargo test`, dan `cargo clippy --all-targets --all-features -- -D warnings` lolos.
 
 - [ ] **1.5B Fitur: Edit Harga, Status Tersedia/Habis, & Arsipkan (`PATCH /api/products/:id`)**
   - **Target:** Buat handler untuk mengubah harga, toggle `tersedia`, dan toggle `diarsipkan` berdasarkan `id`. Kembalikan `404 Not Found` jika `id` tidak ditemukan.
@@ -74,3 +74,4 @@
 - **2026-12-07:** Selesai `0.9B` — folder `admin-ui/` (`index.html`, `admin.css`, `admin.js`) terpisah rapi, field form sesuai kontrak `products.json`, dan 9 barang contoh tampil di browser. Fokus berikutnya: `1.1B`.
 - **2026-12-07:** Selesai `1.1B` — instalasi toolchain Rust (`1.100.1`) + MSVC linker beres, proyek `admin-app/` berjalan dan lolos `cargo check`, `cargo run`, serta `clippy -D warnings`. Fokus berikutnya: `1.2B`.
 - **2026-12-07:** Selesai 1.2B — struct Product (7 field sesuai kontrak), fungsi load_products & save_products memakai &Path dan operator ? tanpa .unwrap(), serta unit test baca-tambah-simpan JSON lolos cargo test dan clippy -D warnings. Fokus berikutnya: 1.4B.
+- **2026-12-09:** Selesai `1.4B` — GET/POST `/api/products` tersambung ke form admin, validasi nama/harga aktif, dan produk "bakso warisan" dengan ID `10` terlihat di UI serta tersimpan di `products.json`. `node --check admin-ui/admin.js`, `cargo check`, `cargo test`, dan Clippy lolos. Fokus berikutnya: `1.5B`.

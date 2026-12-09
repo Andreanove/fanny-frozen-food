@@ -1,9 +1,11 @@
+use crate::AppState;
+use axum::{Json, extract::State, http::StatusCode};
 use serde::{Deserialize, Serialize};
+use serde_json::{Value, json};
 use std::error::Error;
 use std::fs;
 use std::path::Path;
-
-
+use std::sync::Arc;
 
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq, Eq)]
 pub struct Product {
@@ -14,6 +16,15 @@ pub struct Product {
     pub foto: String,
     pub tersedia: bool,
     pub diarsipkan: bool,
+}
+
+#[derive(Deserialize, Debug)]
+pub struct NewProduct {
+    pub nama: String,
+    pub kategori: String,
+    pub harga: u64,
+    pub foto: String,
+    pub tersedia: bool,
 }
 
 pub fn load_products(path: &Path) -> Result<Vec<Product>, Box<dyn Error>> {
@@ -32,41 +43,115 @@ pub fn save_products(path: &Path, products: &[Product]) -> Result<(), Box<dyn Er
     Ok(())
 }
 
-#[cfg(test)] 
-mod tests{
-    use super::*;
+// Handler GET /api/products (tanpa unwrap)
+pub async fn get_products_handler(
+    State(state): State<Arc<AppState>>,
+) -> Result<Json<Vec<Product>>, (StatusCode, Json<Value>)> {
+    // Memanggil load_products dan mengubah Box<dyn Error> menjadi HTTP 500 JSON
+    let products = load_products(&state.products_path).map_err(|err| {
+        let error_message = format!("Gagal memuat produk: {}", err);
+        (
+            StatusCode::INTERNAL_SERVER_ERROR,
+            Json(json!({ "error": error_message })),
+        )
+    })?;
+    Ok(Json(products))
+}
 
-#[test]
-fn test_read_add_and_save_products()-> Result<(), Box<dyn Error>> {
-    let test_path = std::env::temp_dir().join("test_fff_products.json");
-    let mut products = load_products(Path::new("../products.json"))?;
+// Handler POST /api/products
+pub async fn create_product_handler(
+    State(state): State<Arc<AppState>>,
+    Json(new_product): Json<NewProduct>,
+) -> Result<(StatusCode, Json<Product>), (StatusCode, Json<Value>)> {
+    if new_product.nama.trim().is_empty() {
+        return Err((
+            StatusCode::BAD_REQUEST,
+            Json(json!({ "error": "Nama produk tidak boleh kosong" })),
+        ));
+    }
 
-    // Load products (should be empty)
-    let initial_len = products.len();
+    if new_product.harga == 0 {
+        return Err((
+            StatusCode::BAD_REQUEST,
+            Json(json!({ "error": "Harga produk harus lebih besar dari 0" })),
+        ));
+    }
 
-    // Add a new product
-    let new_product = Product {
-        id: "1".to_string(),
-        nama: "Frozen Pizza".to_string(),
-        kategori: "Makanan Beku".to_string(),
-        harga: 50000,
-        foto: "frozen_pizza.jpg".to_string(),
-        tersedia: true,
+    let mut products = load_products(&state.products_path).map_err(|err| {
+        let error_message = format!("Gagal memuat produk: {}", err);
+        (
+            StatusCode::INTERNAL_SERVER_ERROR,
+            Json(json!({ "error": error_message })),
+        )
+    })?;
+
+    let next_id = products
+        .iter()
+        .filter_map(|p| p.id.parse::<u64>().ok())
+        .max()
+        .unwrap_or(0)
+        + 1;
+
+    let product = Product {
+        id: next_id.to_string(),
+        nama: new_product.nama,
+        kategori: new_product.kategori,
+        harga: new_product.harga,
+        foto: new_product.foto,
+        tersedia: new_product.tersedia,
         diarsipkan: false,
     };
-    products.push(new_product);
 
-    // Save products
-    save_products(&test_path, &products)?;
+    // Menambahkan produk baru ke daftar
+    products.push(product.clone());
 
-    // Load products again and verify
-    let loaded_products = load_products(&test_path)?;
-    assert_eq!(loaded_products.len(), initial_len + 1);
-    assert_eq!(loaded_products.last().map(|p| p.id.as_str()), Some("1"));
+    // Menyimpan daftar produk yang diperbarui
+    save_products(&state.products_path, &products).map_err(|err| {
+        let error_message = format!("Gagal menyimpan produk: {}", err);
+        (
+            StatusCode::INTERNAL_SERVER_ERROR,
+            Json(json!({ "error": error_message })),
+        )
+    })?;
 
-    // Clean up test file
-    fs::remove_file(&test_path)?;
+    Ok((StatusCode::CREATED, Json(product)))
+}
 
-    Ok(())
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_read_add_and_save_products() -> Result<(), Box<dyn Error>> {
+        let test_path = std::env::temp_dir().join("test_fff_products.json");
+        let mut products = load_products(Path::new("../products.json"))?;
+
+        // Load products (should be empty)
+        let initial_len = products.len();
+
+        // Add a new product
+        let new_product = Product {
+            id: "1".to_string(),
+            nama: "Frozen Pizza".to_string(),
+            kategori: "Makanan Beku".to_string(),
+            harga: 50000,
+            foto: "frozen_pizza.jpg".to_string(),
+            tersedia: true,
+            diarsipkan: false,
+        };
+        products.push(new_product);
+
+        // Save products
+        save_products(&test_path, &products)?;
+
+        // Load products again and verify
+        let loaded_products = load_products(&test_path)?;
+        assert_eq!(loaded_products.len(), initial_len + 1);
+        assert_eq!(loaded_products.last().map(|p| p.id.as_str()), Some("1"));
+
+        // Clean up test file
+        fs::remove_file(&test_path)?;
+
+        Ok(())
     }
 }

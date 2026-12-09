@@ -79,5 +79,14 @@
     "foto": "",
     "tersedia": true,
     "diarsipkan": false
+  },
+  {
+    "id": "10",
+    "nama": "bakso warisan",
+    "kategori": "Bakso",
+    "harga": 26000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
   }
 ]
