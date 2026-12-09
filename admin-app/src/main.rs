@@ -1,19 +1,35 @@
+#[allow(dead_code)]
 mod products;
-use std::path::Path;
+mod state;
+use axum::{Json, Router, extract::State, routing::get};
+use serde_json::{Value, json};
+use state::AppState;
+use std::{path::PathBuf, sync::Arc};
+use tower_http::services::ServeDir;
 
-fn main() {
-    let path = Path::new("../products.json");
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let state = Arc::new(AppState {
+        products_path: PathBuf::from("../products.json"),
+        images_path: PathBuf::from("../images"),
+    });
 
-    // Contoh pemanggilan fungsi yang mengembalikan Result<Vec<Product>, Error>
-    match products::load_products(path) {
-        Ok(items) => {
-            println!("Berhasil memuat {} barang dari products.json", items.len());    
-            if let Err(e) = products::save_products(path, &items) {
-                eprintln!("Gagal menyimpan products.json: {e}");
-            }
-        }
-        Err(e) => {
-            eprintln!("Gagal memuat produk: {e}");
-        }
-    }
+    let app: Router<_> = Router::new()
+        .route("/api/health", get(health_check))
+        .nest_service("/assets", ServeDir::new("../assets"))
+        .fallback_service(ServeDir::new("../admin-ui"))
+        .with_state(state);
+
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:3000").await?;
+    println!("Server berjalan di http://127.0.0.1:3000");
+    axum::serve(listener, app).await?;
+    Ok(())
+}
+
+async fn health_check(State(state): State<Arc<AppState>>) -> Json<Value> {
+    Json(json!({
+        "status": "ok",
+        "products_exists": state.products_path.exists(),
+        "images_exists": state.images_path.exists(),
+    }))
 }
