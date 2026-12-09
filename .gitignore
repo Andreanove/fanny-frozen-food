@@ -1,3 +1,5 @@
 .agents/
 AGENTS.md
 PROGRESS-A.md
+admin-app/target/
+.env
