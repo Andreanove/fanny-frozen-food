@@ -1,6 +1,7 @@
 #[allow(dead_code)]
 mod products;
 mod state;
+
 use axum::{Json, Router, extract::State, routing::get};
 use serde_json::{Value, json};
 use state::AppState;
@@ -16,6 +17,11 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     let app: Router<_> = Router::new()
         .route("/api/health", get(health_check))
+        .route("/api/products", get(products::get_products_handler))
+        .route(
+            "/api/products",
+            axum::routing::post(products::create_product_handler),
+        )
         .nest_service("/assets", ServeDir::new("../assets"))
         .fallback_service(ServeDir::new("../admin-ui"))
         .with_state(state);
