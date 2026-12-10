@@ -144,25 +144,63 @@ renderTable(visibleProducts);
 }
 
 // Menangani klik tombol Edit & Arsipkan di dalam #adminList
-document.getElementById("adminList").addEventListener("click", (e) => {
-const btn = e.target.closest("button[data-action]");
-if (!btn) return;
+document.getElementById("adminList").addEventListener("click", async (e) => {
+    const btn = e.target.closest("button[data-action]");
+    if (!btn) return;
 
-const id = btn.dataset.id;
-const action = btn.dataset.action;
+    const id = btn.dataset.id;
+    const action = btn.dataset.action;
 
-if (action === "edit") {
-    // Panggil fungsi buka form edit berdasarkan id
-    console.log("edit", id);
-} else if (action === "archive") {
-    // Tandai barang sebagai arsip lalu render ulang
-    const target = products.find((item) => String(item.id) === String(id));
-    if (target) {
-target.diarsipkan = true;
-render();
+    if (action === "edit") {
+        // Panggil fungsi buka form edit berdasarkan id
+        const target = products.find((item) => String(item.id) === String(id));
+        if (!target) return;
+
+        $("prodId").value = target.id;
+        $("prodName").value = target.nama;
+        $("prodCat").value = target.kategori;
+        $("prodPrice").value = target.harga;
+        $("prodImg").value = target.foto;
+        $("prodStock").value = target.tersedia ? "ready" : "empty";
+        $("formTitle").textContent = "Edit Barang";
+        setBaseFieldsDisabled(true);
+        togglePanel(true);  
+    } else if (action === "archive") {
+        const target = products.find((item) => String(item.id) === String(id));
+        if (!target) return;
+
+        // Cegah klik ganda selama request berlangsung
+        btn.disabled = true;
+
+        try {
+            const response = await fetch(`/api/products/${encodeURIComponent(id)}`, {
+                method: "PATCH",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({ diarsipkan: true }),
+            });
+
+            const data = await response.json().catch(() => ({}));
+
+            if (!response.ok) {
+                showToast(data.error || "Gagal mengarsipkan produk.");
+                return;
+            }
+
+            // Sinkronkan state lokal dengan data terbaru dari server
+            Object.assign(target, data);
+            render();
+            showToast(`"${target.nama}" berhasil diarsipkan.`);
+        } catch (err) {
+            console.error("Gagal menghubungi server:", err);
+            showToast("Tidak dapat terhubung ke server.");
+        } finally {
+            btn.disabled = false;
+        }
     }
-}
 });
+
 fetchProducts();
 
 $("q").addEventListener("input", render);
@@ -171,6 +209,11 @@ const togglePanel = buka => {
     $("panel").classList.toggle("on", buka);
     $("scrim").classList.toggle("on", buka);
 };
+const setBaseFieldsDisabled = (disabled) => {
+    $("prodName").disabled = disabled;
+    $("prodCat").disabled = disabled;
+    $("prodImg").disabled = disabled;
+};
 $("scrim").addEventListener("click", () => togglePanel(false));   
 $("btnCancel").addEventListener("click", () => togglePanel(false));
 $("closePanel").addEventListener("click", () => togglePanel(false));
@@ -178,6 +221,7 @@ $("btnAdd").addEventListener("click", () => {
     $("productForm").reset();
     $("prodId").value = "";
     $("formTitle").textContent = "Tambah Barang";
+    setBaseFieldsDisabled(false);
     togglePanel(true);
 });
 
@@ -195,43 +239,65 @@ function showToast(message) {
 
 
 // Menangani submit form tambah barang
+// Menangani submit form tambah & edit barang
 $("productForm").addEventListener("submit", async (e) => {
     e.preventDefault();
 
-    // 1. Susun payload persis seperti struct `NewProduct` di Rust
-    const payload = {
-        nama: $("prodName").value.trim(),
-        kategori: $("prodCat").value,
-        harga: Number($("prodPrice").value),
-        foto: $("prodImg").value.trim(),
-        tersedia: $("prodStock").value === "ready", // "ready" -> true, "empty" -> false
-    };
+    const id = $("prodId").value.trim();
+    const isEdit = id !== "";
+
+    // Susun endpoint, method, dan payload sesuai mode
+    const url = isEdit ? `/api/products/${encodeURIComponent(id)}` : "/api/products";
+    const method = isEdit ? "PATCH" : "POST";
+
+    const payload = isEdit
+        ? {
+              // Mode Edit (PATCH): kirim hanya field yang didukung UpdateProduct
+            harga: Number($("prodPrice").value),
+            tersedia: $("prodStock").value === "ready",
+        }
+        : {
+              // Mode Tambah (POST): kirim seluruh field untuk NewProduct
+            nama: $("prodName").value.trim(),
+            kategori: $("prodCat").value,
+            harga: Number($("prodPrice").value),
+            foto: $("prodImg").value.trim(),
+            tersedia: $("prodStock").value === "ready",
+        };
 
     try {
-        // 2. Kirim request POST ke backend Axum
-        const response = await fetch("/api/products", {
-            method: "POST",
+        const response = await fetch(url, {
+            method,
             headers: {
                 "Content-Type": "application/json",
             },
             body: JSON.stringify(payload),
         });
 
-        const data = await response.json();
+        const data = await response.json().catch(() => ({}));
 
-        // 3. Tangani error validasi (400) atau error server (500) dari Rust
         if (!response.ok) {
             showToast(data.error || "Gagal menyimpan produk");
             return;
         }
 
-        // 4. Sukses (201 Created): tambahkan produk baru (lengkap dengan ID dari server)
-        products.push(data);
+        if (isEdit) {
+            // Perbarui item yang sudah ada di array lokal `products`
+            const target = products.find((item) => String(item.id) === String(id));
+            if (target) {
+                Object.assign(target, data);
+            }
+            showToast(`"${data.nama}" berhasil diperbarui!`);
+        } else {
+            // Tambahkan produk baru ke array lokal `products`
+            products.push(data);
+            showToast(`"${data.nama}" berhasil ditambahkan!`);
+        }
+
         render();
         e.target.reset();
+        $("prodId").value = "";
         togglePanel(false);
-        showToast(`"${data.nama}" berhasil ditambahkan!`);
-
     } catch (err) {
         console.error("Gagal menghubungi server:", err);
         showToast("Tidak dapat terhubung ke server.");

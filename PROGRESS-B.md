@@ -7,9 +7,9 @@
 ---
 
 ## Status Saat Ini
-- **Versi aktif:** V.1 — Belajar Rust dari 0 & CRUD Dasar Axum
-- **Langkah aktif:** `1.5B` — Edit Harga, Status Tersedia/Habis, & Arsipkan
-- **Target berikutnya:** Buat handler `PATCH /api/products/:id` untuk memperbarui harga, `tersedia`, dan `diarsipkan`, lalu pastikan perubahan tersimpan di `products.json`.
+- **Versi aktif:** V.2 — Fitur Pengelolaan Arsip
+- **Langkah aktif:** `2.3B` — Tampilkan & Pulihkan Barang Tersembunyi (Arsip)
+- **Target berikutnya:** Tambahkan filter/tab arsip di `admin-ui` agar admin bisa melihat barang dengan `diarsipkan: true` dan memulihkannya.
 
 ## Pelacak Konsep Rust (Orang B)
 | Konsep | Status | Catatan Pemahaman |
@@ -17,10 +17,10 @@
 | Cargo (`new`, `check`, `run`, `test`, `clippy`) | Lancar (`test` di `1.2B`) | Paham `Cargo.toml` (edition 2024), `main()`, `println!`, dan alur kompilasi Cargo |
 | `struct`, `String` vs `&str`, `PathBuf` | Dasar dipakai (`1.2B`) | Model produk dan path file |
 | Serialisasi JSON (`serde`, `serde_json`) | Dasar dipakai (`1.2B`) | Baca/tulis `Vec<Product>` |
-| Error Handling (`Result`, `Option`, `match`, `?`) | Dasar dipakai (`1.2B`, `1.4B`) | Propagasi error file dan respons HTTP |
-| Ownership & Borrowing (`&T`, `&mut T`) | Dasar dipakai (`1.2B`, `1.4B`) | Referensi path/state dan data produk |
-| Dasar Handler Axum (`Json`, `Path`, `StatusCode`) | Dasar dipakai (`1.4B`) | GET/POST, payload JSON, validasi, dan status HTTP |
-| `Vec`, Iterator (`.iter()`, `.find()`, `.filter()`) | Mulai dipakai (`1.4B`) | Cari ID numerik terbesar untuk ID baru |
+| Error Handling (`Result`, `Option`, `match`, `?`) | Dasar dipakai (`1.2B`, `1.4B`, `1.5B`) | Propagasi error file dan respons HTTP; `Option` untuk field PATCH opsional |
+| Ownership & Borrowing (`&T`, `&mut T`) | Dasar dipakai (`1.2B`, `1.4B`, `1.5B`) | Referensi path/state dan mutasi produk melalui `iter_mut()` |
+| Dasar Handler Axum (`Json`, `Path`, `StatusCode`) | Dasar dipakai (`1.4B`, `1.5B`) | GET/POST/PATCH, payload JSON, validasi, dan status HTTP |
+| `Vec`, Iterator (`.iter()`, `.find()`, `.filter()`, `.iter_mut()`) | Dasar dipakai (`1.4B`, `1.5B`) | Cari dan perbarui produk berdasarkan ID |
 | Proses Sistem Dasar (`open` / `git status`) | Belum | Mulai di `3.2B` |
 
 ---
@@ -48,7 +48,7 @@
   - **Konsep Rust:** Handler Axum (`Json<T>`, `StatusCode`), validasi data.
   - **Done Check:** GET/POST terhubung ke form, validasi nama dan harga aktif, barang baru tersimpan dengan ID baru di `products.json`, serta `cargo check`, `cargo test`, dan `cargo clippy --all-targets --all-features -- -D warnings` lolos.
 
-- [ ] **1.5B Fitur: Edit Harga, Status Tersedia/Habis, & Arsipkan (`PATCH /api/products/:id`)**
+- [x] **1.5B Fitur: Edit Harga, Status Tersedia/Habis, & Arsipkan (`PATCH /api/products/:id`)**
   - **Target:** Buat handler untuk mengubah harga, toggle `tersedia`, dan toggle `diarsipkan` berdasarkan `id`. Kembalikan `404 Not Found` jika `id` tidak ditemukan.
   - **Konsep Rust:** `Option<T>`, `Iterator::find`, *mutable borrowing* (`&mut`).
   - **Done Check:** Perubahan dari daftar barang di browser tersimpan permanen ke `products.json` + lolos `clippy -D warnings`.
@@ -75,3 +75,4 @@
 - **2026-12-07:** Selesai `1.1B` — instalasi toolchain Rust (`1.100.1`) + MSVC linker beres, proyek `admin-app/` berjalan dan lolos `cargo check`, `cargo run`, serta `clippy -D warnings`. Fokus berikutnya: `1.2B`.
 - **2026-12-07:** Selesai 1.2B — struct Product (7 field sesuai kontrak), fungsi load_products & save_products memakai &Path dan operator ? tanpa .unwrap(), serta unit test baca-tambah-simpan JSON lolos cargo test dan clippy -D warnings. Fokus berikutnya: 1.4B.
 - **2026-12-09:** Selesai `1.4B` — GET/POST `/api/products` tersambung ke form admin, validasi nama/harga aktif, dan produk "bakso warisan" dengan ID `10` terlihat di UI serta tersimpan di `products.json`. `node --check admin-ui/admin.js`, `cargo check`, `cargo test`, dan Clippy lolos. Fokus berikutnya: `1.5B`.
+- **2026-12-10:** Selesai `1.5B` — PATCH produk terhubung ke UI untuk mengubah harga/stok dan mengarsipkan; persistensi dikonfirmasi setelah refresh. `node --check admin-ui/admin.js`, `cargo check`, `cargo test`, dan Clippy lolos. Fokus berikutnya: `2.3B`.
