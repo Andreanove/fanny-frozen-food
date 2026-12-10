@@ -7,9 +7,9 @@
 ---
 
 ## Status Saat Ini
-- **Versi aktif:** V.2 — Fitur Pengelolaan Arsip
-- **Langkah aktif:** `2.3B` — Tampilkan & Pulihkan Barang Tersembunyi (Arsip)
-- **Target berikutnya:** Tambahkan filter/tab arsip di `admin-ui` agar admin bisa melihat barang dengan `diarsipkan: true` dan memulihkannya.
+- **Versi aktif:** V.3 — Utilitas Pengalaman Admin
+- **Langkah aktif:** `3.2B` — Auto-Open Browser & Indikator Perubahan Git
+- **Target berikutnya:** Gunakan crate `open` untuk membuka browser otomatis dan tambahkan endpoint `GET /api/git-status` agar banner perubahan git akurat.
 
 ## Pelacak Konsep Rust (Orang B)
 | Konsep | Status | Catatan Pemahaman |
@@ -56,7 +56,7 @@
 ---
 
 ## V.2 — Fitur Pengelolaan Arsip
-- [ ] **2.3B Fitur: Tampilkan & Pulihkan Barang Tersembunyi (Arsip)**
+- [x] **2.3B Fitur: Tampilkan & Pulihkan Barang Tersembunyi (Arsip)**
   - **Target:** Tambahkan filter/tab di `admin-ui` agar admin bisa melihat daftar barang dengan `diarsipkan: true` dan memulihkannya kembali (`diarsipkan: false`) lewat 1 klik.
   - **Done Check:** Barang yang disembunyikan bisa dilihat di tab arsip dan dipulihkan kembali ke katalog aktif + lolos `clippy -D warnings`.
 
@@ -76,3 +76,4 @@
 - **2026-12-07:** Selesai 1.2B — struct Product (7 field sesuai kontrak), fungsi load_products & save_products memakai &Path dan operator ? tanpa .unwrap(), serta unit test baca-tambah-simpan JSON lolos cargo test dan clippy -D warnings. Fokus berikutnya: 1.4B.
 - **2026-12-09:** Selesai `1.4B` — GET/POST `/api/products` tersambung ke form admin, validasi nama/harga aktif, dan produk "bakso warisan" dengan ID `10` terlihat di UI serta tersimpan di `products.json`. `node --check admin-ui/admin.js`, `cargo check`, `cargo test`, dan Clippy lolos. Fokus berikutnya: `1.5B`.
 - **2026-12-10:** Selesai `1.5B` — PATCH produk terhubung ke UI untuk mengubah harga/stok dan mengarsipkan; persistensi dikonfirmasi setelah refresh. `node --check admin-ui/admin.js`, `cargo check`, `cargo test`, dan Clippy lolos. Fokus berikutnya: `2.3B`.
+- **2026-12-10:** Selesai `2.3B` — tab arsip menampilkan produk `diarsipkan: true` dan tombol Pulihkan mengembalikannya ke katalog aktif; satu produk sengaja tetap diarsipkan. `node --check admin-ui/admin.js`, `cargo check`, `cargo test`, dan Clippy lolos. Fokus berikutnya: `3.2B`.

@@ -97,7 +97,7 @@ function renderTable(filteredProducts) {
         stockPill.textContent = isReady ? "Tersedia" : "Habis";
         tdStock.appendChild(stockPill);
 
-        // Kolom 5: Aksi (Edit & Arsipkan)
+        // Kolom 5: Aksi (Edit & Arsipkan / Pulihkan)
         const tdAction = document.createElement("td");
         tdAction.style.textAlign = "right";
 
@@ -108,14 +108,22 @@ function renderTable(filteredProducts) {
         btnEdit.dataset.id = item.id;
         btnEdit.textContent = "Edit";
 
-        const btnArchive = document.createElement("button");
-        btnArchive.type = "button";
-        btnArchive.className = "btn-sm danger";
-        btnArchive.dataset.action = "archive";
-        btnArchive.dataset.id = item.id;
-        btnArchive.textContent = "Arsipkan";
+        const btnToggleArchive = document.createElement("button");
+        btnToggleArchive.type = "button";
+        btnToggleArchive.dataset.id = item.id;
 
-        tdAction.append(btnEdit, " ", btnArchive);
+        if (item.diarsipkan) {
+            btnToggleArchive.className = "btn-sm";
+            btnToggleArchive.dataset.action = "restore";
+            btnToggleArchive.textContent = "Pulihkan";
+        } else {
+            btnToggleArchive.className = "btn-sm danger";
+            btnToggleArchive.dataset.action = "archive";
+            btnToggleArchive.textContent = "Arsipkan";
+        }
+
+        tdAction.append(btnEdit, " ", btnToggleArchive);
+
 
         // Gabungkan semua kolom ke dalam <tr>
         tr.append(tdName, tdCat, tdPrice, tdStock, tdAction);
@@ -126,24 +134,36 @@ function renderTable(filteredProducts) {
 }
 
 
-    function render() {
-  // Ambil data yang sedang aktif (belum diarsipkan)
-const activeProducts = products.filter((item) => !item.diarsipkan);
+function render() {
+    // 1. Produk aktif tetap dihitung terpisah untuk statistik dashboard
+    const activeProducts = products.filter((item) => !item.diarsipkan);
 
-  // Filter berdasarkan kata kunci pencarian (jika ada)
-const keyword = document.getElementById("q").value.trim().toLowerCase();
-const visibleProducts = activeProducts.filter(
-    (item) =>
-    item.nama.toLowerCase().includes(keyword) ||
-item.kategori.toLowerCase().includes(keyword)
-);
+    // 2. Tentukan sumber daftar utama berdasarkan selectedStatus
+    const baseProducts =
+        selectedStatus === "archived"
+            ? products.filter((item) => item.diarsipkan)
+            : activeProducts;
 
-  // Jalankan render komponen
-renderStats(activeProducts);
-renderTable(visibleProducts);
+    // 3. Saring berdasarkan sub-status jika bukan "archived"
+    const statusFiltered = baseProducts.filter((item) => {
+        if (selectedStatus === "ready") return item.tersedia;
+        if (selectedStatus === "empty") return !item.tersedia;
+        return true; // Untuk "all" maupun "archived"
+    });
+
+    // 4. Saring berdasarkan kata kunci pencarian (#q)
+    const keyword = document.getElementById("q").value.trim().toLowerCase();
+    const visibleProducts = statusFiltered.filter(
+        (item) =>
+            item.nama.toLowerCase().includes(keyword) ||
+            item.kategori.toLowerCase().includes(keyword)
+    );
+
+    renderStats(activeProducts);
+    renderTable(visibleProducts);
 }
 
-// Menangani klik tombol Edit & Arsipkan di dalam #adminList
+// Menangani klik tombol Edit, Arsipkan & Pulihkan di dalam #adminList
 document.getElementById("adminList").addEventListener("click", async (e) => {
     const btn = e.target.closest("button[data-action]");
     if (!btn) return;
@@ -152,24 +172,24 @@ document.getElementById("adminList").addEventListener("click", async (e) => {
     const action = btn.dataset.action;
 
     if (action === "edit") {
-        // Panggil fungsi buka form edit berdasarkan id
         const target = products.find((item) => String(item.id) === String(id));
         if (!target) return;
 
         $("prodId").value = target.id;
+        $("formTitle").textContent = "Edit Barang";
         $("prodName").value = target.nama;
         $("prodCat").value = target.kategori;
         $("prodPrice").value = target.harga;
-        $("prodImg").value = target.foto;
+        $("prodImg").value = target.foto || "";
         $("prodStock").value = target.tersedia ? "ready" : "empty";
-        $("formTitle").textContent = "Edit Barang";
+
         setBaseFieldsDisabled(true);
-        togglePanel(true);  
-    } else if (action === "archive") {
+        togglePanel(true);
+    } else if (action === "archive" || action === "restore") {
         const target = products.find((item) => String(item.id) === String(id));
         if (!target) return;
 
-        // Cegah klik ganda selama request berlangsung
+        const isArchiving = action === "archive";
         btn.disabled = true;
 
         try {
@@ -178,20 +198,24 @@ document.getElementById("adminList").addEventListener("click", async (e) => {
                 headers: {
                     "Content-Type": "application/json",
                 },
-                body: JSON.stringify({ diarsipkan: true }),
+                body: JSON.stringify({ diarsipkan: isArchiving }),
             });
 
             const data = await response.json().catch(() => ({}));
 
             if (!response.ok) {
-                showToast(data.error || "Gagal mengarsipkan produk.");
+                showToast(
+                    data.error || `Gagal ${isArchiving ? "mengarsipkan" : "memulihkan"} produk.`
+                );
                 return;
             }
 
-            // Sinkronkan state lokal dengan data terbaru dari server
+            // Sinkronkan item di array lokal `products` dan perbarui tampilan
             Object.assign(target, data);
             render();
-            showToast(`"${target.nama}" berhasil diarsipkan.`);
+            showToast(
+                `"${target.nama}" berhasil ${isArchiving ? "diarsipkan" : "dipulihkan"}.`
+            );
         } catch (err) {
             console.error("Gagal menghubungi server:", err);
             showToast("Tidak dapat terhubung ke server.");
@@ -200,6 +224,7 @@ document.getElementById("adminList").addEventListener("click", async (e) => {
         }
     }
 });
+
 
 fetchProducts();
 
@@ -303,3 +328,27 @@ $("productForm").addEventListener("submit", async (e) => {
         showToast("Tidak dapat terhubung ke server.");
     }
 });
+
+// 1. State status terpilih (nilai awal "all")
+let selectedStatus = "all";
+const statusButtons = document.querySelectorAll("[data-status]");
+
+// Set kondisi awal: tombol "all" bernilai "true", sisanya "false"
+statusButtons.forEach((btn) => {
+    btn.setAttribute("aria-pressed", btn.dataset.status === "all" ? "true" : "false");
+});
+
+// Handler klik tombol filter status
+statusButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+        selectedStatus = btn.dataset.status;
+
+        // Set aria-pressed="true" hanya pada tombol yang diklik, dan "false" pada lainnya
+        statusButtons.forEach((b) => {
+            b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+        });
+
+        render();
+    });
+});
+
