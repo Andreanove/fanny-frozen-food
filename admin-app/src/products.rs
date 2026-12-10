@@ -1,5 +1,9 @@
 use crate::AppState;
-use axum::{Json, extract::State, http::StatusCode};
+use axum::{
+    Json,
+    extract::{Path as AxumPath, State},
+    http::StatusCode,
+};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use std::error::Error;
@@ -25,6 +29,13 @@ pub struct NewProduct {
     pub harga: u64,
     pub foto: String,
     pub tersedia: bool,
+}
+
+#[derive(Deserialize, Debug)]
+pub struct UpdateProduct {
+    pub harga: Option<u64>,
+    pub tersedia: Option<bool>,
+    pub diarsipkan: Option<bool>,
 }
 
 pub fn load_products(path: &Path) -> Result<Vec<Product>, Box<dyn Error>> {
@@ -115,6 +126,48 @@ pub async fn create_product_handler(
     })?;
 
     Ok((StatusCode::CREATED, Json(product)))
+}
+
+// Handler update /api/products
+pub async fn update_product_handler(
+    AxumPath(id): AxumPath<String>,
+    State(state): State<Arc<AppState>>,
+    Json(update_product): Json<UpdateProduct>,
+) -> Result<Json<Product>, (StatusCode, Json<Value>)> {
+    let mut products = load_products(&state.products_path).map_err(|err| {
+        let error_message = format!("Gagal memuat produk: {}", err);
+        (
+            StatusCode::INTERNAL_SERVER_ERROR,
+            Json(json!({ "error": error_message })),
+        )
+    })?;
+    let product = products.iter_mut().find(|p| p.id == id).ok_or_else(|| {
+        (
+            StatusCode::NOT_FOUND,
+            Json(json!({ "error": "Produk tidak ditemukan" })),
+        )
+    })?;
+
+    if let Some(harga) = update_product.harga {
+        product.harga = harga;
+    }
+    if let Some(tersedia) = update_product.tersedia {
+        product.tersedia = tersedia;
+    }
+    if let Some(diarsipkan) = update_product.diarsipkan {
+        product.diarsipkan = diarsipkan;
+    }
+    let updated_product = product.clone();
+
+    save_products(&state.products_path, &products).map_err(|err| {
+        let error_message = format!("Gagal menyimpan produk: {}", err);
+        (
+            StatusCode::INTERNAL_SERVER_ERROR,
+            Json(json!({ "error": error_message })),
+        )
+    })?;
+
+    Ok(Json(updated_product))
 }
 
 #[cfg(test)]

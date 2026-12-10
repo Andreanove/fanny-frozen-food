@@ -22,6 +22,10 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             "/api/products",
             axum::routing::post(products::create_product_handler),
         )
+        .route(
+            "/api/products/{id}",
+            axum::routing::patch(products::update_product_handler),
+        )
         .nest_service("/assets", ServeDir::new("../assets"))
         .fallback_service(ServeDir::new("../admin-ui"))
         .with_state(state);
