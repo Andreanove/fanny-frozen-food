@@ -1,8 +1,10 @@
 use crate::state::AppState;
 use axum::{
     Json,
+    extract::Request,
     extract::State,
     http::{HeaderValue, StatusCode, header},
+    middleware::Next,
     response::{IntoResponse, Response},
 };
 use serde::Deserialize;
@@ -38,4 +40,26 @@ pub async fn login_handler(
         Json(json!({ "status": "ok"})),
     )
         .into_response())
+}
+
+fn extract_session_token(req: &Request) -> Option<String> {
+    let cookie_header = req.headers().get(header::COOKIE)?.to_str().ok()?;
+    let prefix = format!("{SESSION_COOKIE_NAME}=");
+    cookie_header
+        .split(';')
+        .find_map(|part| part.trim().strip_prefix(&prefix))
+        .map(str::to_string)
+}
+
+pub async fn require_auth(
+    State(state): State<Arc<AppState>>,
+    req: Request,
+    next: Next,
+) -> Result<Response, StatusCode> {
+    let token = extract_session_token(&req).ok_or(StatusCode::UNAUTHORIZED)?;
+    let is_valid = state.sessions.read().await.contains(&token);
+    if !is_valid {
+        return Err(StatusCode::UNAUTHORIZED);
+    }
+    Ok(next.run(req).await)
 }
