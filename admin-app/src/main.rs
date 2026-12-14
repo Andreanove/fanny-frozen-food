@@ -13,6 +13,7 @@ use state::AppState;
 use std::{collections::HashSet, path::PathBuf, sync::Arc};
 use tokio::sync::RwLock;
 use tower_http::services::ServeDir;
+mod publish;
 mod upload;
 
 #[tokio::main]
@@ -42,6 +43,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             "/api/upload",
             post(upload::upload_handler).layer(DefaultBodyLimit::max(10 * 1024 * 1024)),
         )
+        .route("/api/publish", post(publish::publish_handler))
         .route_layer(middleware::from_fn_with_state(
             Arc::clone(&state),
             auth::require_auth,
