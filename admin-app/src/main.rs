@@ -48,6 +48,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             "/api/upload",
             post(upload::upload_handler).layer(DefaultBodyLimit::max(10 * 1024 * 1024)),
         )
+        .route("/api/git-status", get(publish::get_git_status_handler))
         .route("/api/publish", post(publish::publish_handler))
         .route_layer(middleware::from_fn_with_state(
             Arc::clone(&state),
@@ -63,6 +64,9 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .with_state(state);
 
     let listener = tokio::net::TcpListener::bind("127.0.0.1:3000").await?;
+    if let Err(err) = open::that("http://127.0.0.1:3000") {
+        eprintln!("Gagal membuka browser: {}", err);
+    }
     println!("Server berjalan di http://127.0.0.1:3000");
     axum::serve(listener, app).await?;
     Ok(())

@@ -1,4 +1,6 @@
 let products = [];
+const CATS = ["Bakso", "Nugget", "Sosis", "Dimsum"];
+let selectedCategory = "Semua";
 const $ = id => document.getElementById(id);
 const rp = n => "Rp" + Number(n).toLocaleString("id-ID");
 
@@ -84,10 +86,14 @@ function renderTable(filteredProducts) {
 
         // Kolom 2: Kategori (aman dari XSS via textContent)
         const tdCat = document.createElement("td");
-        tdCat.textContent = item.kategori;
+        const catBadge = document.createElement("span");
+        catBadge.className = "cat-badge";
+        catBadge.textContent = item.kategori;
+        tdCat.appendChild(catBadge);
 
         // Kolom 3: Harga
         const tdPrice = document.createElement("td");
+        tdPrice.className = "price-cell";
         tdPrice.textContent = rp(item.harga);
 
         // Kolom 4: Stok
@@ -122,7 +128,10 @@ function renderTable(filteredProducts) {
             btnToggleArchive.textContent = "Arsipkan";
         }
 
-        tdAction.append(btnEdit, " ", btnToggleArchive);
+        const actionsWrap = document.createElement("div");
+        actionsWrap.className = "row-actions";
+        actionsWrap.append(btnEdit, btnToggleArchive);
+        tdAction.appendChild(actionsWrap);
 
 
         // Gabungkan semua kolom ke dalam <tr>
@@ -134,15 +143,56 @@ function renderTable(filteredProducts) {
 }
 
 
+function renderCategoryChips(list) {
+    const container = $("chips");
+    if (!container) return;
+
+    const fragment = document.createDocumentFragment();
+    const options = ["Semua", ...CATS];
+
+    options.forEach((cat) => {
+        const count =
+            cat === "Semua"
+                ? list.length
+                : list.filter((item) => item.kategori === cat).length;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip";
+        btn.dataset.category = cat;
+        btn.setAttribute("aria-pressed", selectedCategory === cat ? "true" : "false");
+
+        const label = document.createTextNode(`${cat} `);
+        const em = document.createElement("em");
+        em.textContent = count;
+
+        btn.append(label, em);
+        fragment.appendChild(btn);
+    });
+
+    container.replaceChildren(fragment);
+}
+
+function updateStatusCounts(activeProducts, archivedProducts) {
+    if ($("cntAll")) $("cntAll").textContent = activeProducts.length;
+    if ($("cntReady")) {
+        $("cntReady").textContent = activeProducts.filter((item) => item.tersedia).length;
+    }
+    if ($("cntEmpty")) {
+        $("cntEmpty").textContent = activeProducts.filter((item) => !item.tersedia).length;
+    }
+    if ($("cntArchived")) $("cntArchived").textContent = archivedProducts.length;
+}
+
 function render() {
-    // 1. Produk aktif tetap dihitung terpisah untuk statistik dashboard
+    // 1. Produk aktif dan arsip dihitung untuk statistik & badge sidebar
     const activeProducts = products.filter((item) => !item.diarsipkan);
+    const archivedProducts = products.filter((item) => item.diarsipkan);
+    updateStatusCounts(activeProducts, archivedProducts);
 
     // 2. Tentukan sumber daftar utama berdasarkan selectedStatus
     const baseProducts =
-        selectedStatus === "archived"
-            ? products.filter((item) => item.diarsipkan)
-            : activeProducts;
+        selectedStatus === "archived" ? archivedProducts : activeProducts;
 
     // 3. Saring berdasarkan sub-status jika bukan "archived"
     const statusFiltered = baseProducts.filter((item) => {
@@ -151,13 +201,31 @@ function render() {
         return true; // Untuk "all" maupun "archived"
     });
 
-    // 4. Saring berdasarkan kata kunci pencarian (#q)
+    // 4. Perbarui chip kategori dari hasil filter status & saring kategori terpilih
+    renderCategoryChips(statusFiltered);
+    const categoryFiltered =
+        selectedCategory === "Semua"
+            ? statusFiltered
+            : statusFiltered.filter((item) => item.kategori === selectedCategory);
+
+    // 5. Saring berdasarkan kata kunci pencarian (#q)
     const keyword = document.getElementById("q").value.trim().toLowerCase();
-    const visibleProducts = statusFiltered.filter(
+    const visibleProducts = categoryFiltered.filter(
         (item) =>
             item.nama.toLowerCase().includes(keyword) ||
             item.kategori.toLowerCase().includes(keyword)
     );
+
+    const titleEl = $("secT");
+    if (titleEl) {
+        if (selectedStatus === "archived") {
+            titleEl.textContent = "Daftar Arsip";
+        } else if (selectedCategory !== "Semua") {
+            titleEl.textContent = selectedCategory;
+        } else {
+            titleEl.textContent = "Daftar Katalog";
+        }
+    }
 
     renderStats(activeProducts);
     renderTable(visibleProducts);
@@ -213,6 +281,7 @@ document.getElementById("adminList").addEventListener("click", async (e) => {
             // Sinkronkan item di array lokal `products` dan perbarui tampilan
             Object.assign(target, data);
             render();
+            checkGitStatus();
             showToast(
                 `"${target.nama}" berhasil ${isArchiving ? "diarsipkan" : "dipulihkan"}.`
             );
@@ -227,6 +296,7 @@ document.getElementById("adminList").addEventListener("click", async (e) => {
 
 
 fetchProducts();
+checkGitStatus();
 
 $("q").addEventListener("input", render);
 
@@ -320,6 +390,7 @@ $("productForm").addEventListener("submit", async (e) => {
         }
 
         render();
+        checkGitStatus();
         e.target.reset();
         $("prodId").value = "";
         togglePanel(false);
@@ -338,6 +409,14 @@ statusButtons.forEach((btn) => {
     btn.setAttribute("aria-pressed", btn.dataset.status === "all" ? "true" : "false");
 });
 
+// Handler klik chip kategori di sidebar
+$("chips").addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-category]");
+    if (!btn) return;
+    selectedCategory = btn.dataset.category;
+    render();
+});
+
 // Handler klik tombol filter status
 statusButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -352,3 +431,20 @@ statusButtons.forEach((btn) => {
     });
 });
 
+async function checkGitStatus() {
+    const banner = $("gitBanner");
+    if (!banner) return;
+
+    try {
+    const response = await fetch("/api/git-status");
+    if (!response.ok) {
+    banner.hidden = true;
+    return;
+    }
+
+    const data = await response.json();
+    banner.hidden = !data.has_changes;
+    } catch {
+    banner.hidden = true;
+    }
+}
