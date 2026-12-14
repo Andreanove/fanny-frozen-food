@@ -58,6 +58,10 @@
 
     <main id="admin">
       <div class="wrap">
+        <div id="gitBanner" class="git-banner" hidden>
+          <span>Ada perubahan belum dipublikasikan</span>
+          <small class="git-banner-note">Perubahan pada katalog siap dipublikasikan</small>
+        </div>
         <!-- Ringkasan Stok -->
         <section class="stats-grid" aria-label="Ringkasan stok">
           <div class="stat-card">
@@ -83,17 +87,17 @@
           <aside class="side">
             <h2>Filter Status</h2>
             <div class="chips" id="statusChips">
-              <button type="button" class="chip active" data-status="all">
-                Semua
+              <button type="button" class="chip" data-status="all">
+                Semua <em id="cntAll">0</em>
               </button>
               <button type="button" class="chip" data-status="ready">
-                Tersedia
+                Tersedia <em id="cntReady">0</em>
               </button>
               <button type="button" class="chip" data-status="empty">
-                Habis
+                Habis <em id="cntEmpty">0</em>
               </button>
               <button type="button" class="chip" data-status="archived">
-                Arsip
+                Arsip <em id="cntArchived">0</em>
               </button>
             </div>
 

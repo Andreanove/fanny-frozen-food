@@ -7,9 +7,9 @@
 ---
 
 ## Status Saat Ini
-- **Versi aktif:** V.3 — Utilitas Pengalaman Admin
-- **Langkah aktif:** `3.2B` — Auto-Open Browser & Indikator Perubahan Git
-- **Target berikutnya:** Gunakan crate `open` untuk membuka browser otomatis dan tambahkan endpoint `GET /api/git-status` agar banner perubahan git akurat.
+- **Versi aktif:** V.3 — Utilitas Pengalaman Admin (Selesai)
+- **Langkah aktif:** Seluruh milestone Orang B (`0.9B`–`3.2B`) telah selesai
+- **Target berikutnya:** Kembalikan `products.json` sisa tes, lalu commit di branch `feat/orang-b-admin-utilities` untuk digabungkan dengan pekerjaan Orang A.
 
 ## Pelacak Konsep Rust (Orang B)
 | Konsep | Status | Catatan Pemahaman |
@@ -21,7 +21,7 @@
 | Ownership & Borrowing (`&T`, `&mut T`) | Dasar dipakai (`1.2B`, `1.4B`, `1.5B`) | Referensi path/state dan mutasi produk melalui `iter_mut()` |
 | Dasar Handler Axum (`Json`, `Path`, `StatusCode`) | Dasar dipakai (`1.4B`, `1.5B`) | GET/POST/PATCH, payload JSON, validasi, dan status HTTP |
 | `Vec`, Iterator (`.iter()`, `.find()`, `.filter()`, `.iter_mut()`) | Dasar dipakai (`1.4B`, `1.5B`) | Cari dan perbarui produk berdasarkan ID |
-| Proses Sistem Dasar (`open` / `git status`) | Belum | Mulai di `3.2B` |
+| Proses Sistem Dasar (`open` / `git status`) | Dasar dipakai (`3.2B`) | Membuka browser otomatis dengan `open::that` dan membaca `git status --porcelain` via `std::process::Command` + `spawn_blocking` |
 
 ---
 
@@ -63,7 +63,7 @@
 ---
 
 ## V.3 — Utilitas Pengalaman Admin
-- [ ] **3.2B Fitur: Auto-Open Browser & Indikator Perubahan Git**
+- [x] **3.2B Fitur: Auto-Open Browser & Indikator Perubahan Git**
   - **Target:** Gunakan crate `open` agar saat aplikasi dijalankan, browser otomatis membuka `http://localhost:3000`. Buat endpoint `GET /api/git-status` sederhana (membaca output `git status --porcelain`) agar banner *"Ada perubahan belum dipublikasikan"* tampil akurat.
   - **Done Check:** Menjalankan aplikasi langsung membuka browser; banner muncul hanya saat `products.json` atau `images/` berubah + lolos `clippy -D warnings`.
 
@@ -77,3 +77,4 @@
 - **2026-12-09:** Selesai `1.4B` — GET/POST `/api/products` tersambung ke form admin, validasi nama/harga aktif, dan produk "bakso warisan" dengan ID `10` terlihat di UI serta tersimpan di `products.json`. `node --check admin-ui/admin.js`, `cargo check`, `cargo test`, dan Clippy lolos. Fokus berikutnya: `1.5B`.
 - **2026-12-10:** Selesai `1.5B` — PATCH produk terhubung ke UI untuk mengubah harga/stok dan mengarsipkan; persistensi dikonfirmasi setelah refresh. `node --check admin-ui/admin.js`, `cargo check`, `cargo test`, dan Clippy lolos. Fokus berikutnya: `2.3B`.
 - **2026-12-10:** Selesai `2.3B` — tab arsip menampilkan produk `diarsipkan: true` dan tombol Pulihkan mengembalikannya ke katalog aktif; satu produk sengaja tetap diarsipkan. `node --check admin-ui/admin.js`, `cargo check`, `cargo test`, dan Clippy lolos. Fokus berikutnya: `3.2B`.
+- **2026-12-14:** Selesai `3.2B` — `open::that` otomatis membuka browser, `GET /api/git-status` membaca `git status --porcelain` lewat `spawn_blocking` dan menyaring perubahan `products.json` / `images/`, serta banner *"Ada perubahan belum dipublikasikan"* tampil akurat di `admin-ui`. `node --check admin-ui/admin.js`, `cargo check`, `cargo test` (3/3), dan `clippy -D warnings` lolos. Seluruh roadmap Orang B selesai!
