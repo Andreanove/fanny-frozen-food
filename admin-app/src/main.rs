@@ -4,7 +4,7 @@ mod products;
 mod state;
 use axum::{
     Json, Router,
-    extract::State,
+    extract::{DefaultBodyLimit, State},
     middleware,
     routing::{get, patch, post},
 };
@@ -13,6 +13,7 @@ use state::AppState;
 use std::{collections::HashSet, path::PathBuf, sync::Arc};
 use tokio::sync::RwLock;
 use tower_http::services::ServeDir;
+mod upload;
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -37,6 +38,10 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             "/api/products/{id}",
             patch(products::update_product_handler),
         )
+        .route(
+            "/api/upload",
+            post(upload::upload_handler).layer(DefaultBodyLimit::max(10 * 1024 * 1024)),
+        )
         .route_layer(middleware::from_fn_with_state(
             Arc::clone(&state),
             auth::require_auth,
@@ -46,6 +51,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .route("/api/login", post(auth::login_handler))
         .merge(protected_api)
         .nest_service("/assets", ServeDir::new("../assets"))
+        .nest_service("/images", ServeDir::new("../images"))
         .fallback_service(ServeDir::new("../admin-ui"))
         .with_state(state);
 
