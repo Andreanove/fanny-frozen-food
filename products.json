@@ -1,52 +1,61 @@
 [
   {
     "id": "1",
-    "nama": "Bakso Sapi 500g",
+    "nama": "BAKSO SAPI SALAM 500G",
     "kategori": "Bakso",
-    "harga": 38000,
+    "harga": 21000,
     "foto": "",
     "tersedia": true,
     "diarsipkan": false
   },
   {
     "id": "2",
-    "nama": "Bakso Ayam 500g",
+    "nama": "BAKSO AYAM SALAM 500G",
     "kategori": "Bakso",
-    "harga": 32000,
+    "harga": 20000,
     "foto": "",
     "tersedia": true,
     "diarsipkan": false
   },
   {
     "id": "3",
-    "nama": "Bakso Urat Isi 20",
+    "nama": "BAKSO BUL-BUL URAT ISI 50",
     "kategori": "Bakso",
-    "harga": 45000,
+    "harga": 30000,
     "foto": "",
     "tersedia": true,
     "diarsipkan": false
   },
   {
     "id": "4",
-    "nama": "Nugget Ayam 500g",
+    "nama": "NUGGET AYAM SALAM 500G",
     "kategori": "Nugget",
-    "harga": 36000,
+    "harga": 20000,
     "foto": "",
     "tersedia": true,
     "diarsipkan": false
   },
   {
     "id": "5",
-    "nama": "Nugget Stik 500g",
+    "nama": "NUGGET STIK SALAM 500G",
     "kategori": "Nugget",
-    "harga": 34000,
+    "harga": 20000,
     "foto": "",
-    "tersedia": false,
+    "tersedia": true,
     "diarsipkan": false
   },
   {
     "id": "6",
-    "nama": "Sosis Sapi Isi 10",
+    "nama": "SOSIS SAPI MANTAP",
+    "kategori": "Sosis",
+    "harga": 17000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "7",
+    "nama": "SOSIS SALAM BAKAR",
     "kategori": "Sosis",
     "harga": 28000,
     "foto": "",
@@ -54,26 +63,17 @@
     "diarsipkan": false
   },
   {
-    "id": "7",
-    "nama": "Sosis Ayam Jumbo",
-    "kategori": "Sosis",
-    "harga": 31000,
-    "foto": "",
-    "tersedia": true,
-    "diarsipkan": false
-  },
-  {
     "id": "8",
-    "nama": "Dimsum Ayam Isi 10",
+    "nama": "DIMSUM AYAM ISI 10",
     "kategori": "Dimsum",
-    "harga": 30000,
+    "harga": 16000,
     "foto": "",
     "tersedia": true,
     "diarsipkan": false
   },
   {
     "id": "9",
-    "nama": "Dimsum Udang Isi 10",
+    "nama": "DIMSUM UDANG ISI 10",
     "kategori": "Dimsum",
     "harga": 42000,
     "foto": "",
@@ -82,9 +82,954 @@
   },
   {
     "id": "10",
-    "nama": "bakso warisan",
+    "nama": "BAKSO WARISAN ISI 50",
     "kategori": "Bakso",
     "harga": 26000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "11",
+    "nama": "ROTI BURGER",
+    "kategori": "Roti",
+    "harga": 6000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "12",
+    "nama": "BAKSO AYAM SALAM KERIKIL 500G",
+    "kategori": "Bakso",
+    "harga": 20000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "13",
+    "nama": "BAKSO WARISAN UNGGU ISI 50",
+    "kategori": "Bakso",
+    "harga": 24000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "14",
+    "nama": "BAKSO WARISAN UNGGU ISI 25",
+    "kategori": "Bakso",
+    "harga": 21000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "15",
+    "nama": "BAKSO WARISAN TENIS ISI 25",
+    "kategori": "Bakso",
+    "harga": 29000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "16",
+    "nama": "BAKSO WARISAN TENIS ISI 5",
+    "kategori": "Bakso",
+    "harga": 7000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "17",
+    "nama": "BAKSO SAPI BMS ISI 50",
+    "kategori": "Bakso",
+    "harga": 24000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "18",
+    "nama": "BAKSO KOMBINASI 86 ISI 100",
+    "kategori": "Bakso",
+    "harga": 25000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "19",
+    "nama": "BAKSO GORENG FAMILLY",
+    "kategori": "Bakso",
+    "harga": 15000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "20",
+    "nama": "BAKSO SAPI KIRANA DAGING",
+    "kategori": "Bakso",
+    "harga": 26000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "21",
+    "nama": "BAKSO SAPI KIRANA MERCON",
+    "kategori": "Bakso",
+    "harga": 28000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "22",
+    "nama": "BAKSO WARISAN JUMBO ISI 5",
+    "kategori": "Bakso",
+    "harga": 18000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "23",
+    "nama": "ILM BURGER",
+    "kategori": "Olahan Ikan",
+    "harga": 16000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "24",
+    "nama": "ILM BINTANG",
+    "kategori": "Olahan Ikan",
+    "harga": 16000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "25",
+    "nama": "ILM PANDA",
+    "kategori": "Olahan Ikan",
+    "harga": 16000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "26",
+    "nama": "ILM SUKOI",
+    "kategori": "Olahan Ikan",
+    "harga": 16000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "27",
+    "nama": "ILM STIK ES KRIM",
+    "kategori": "Olahan Ikan",
+    "harga": 16000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "28",
+    "nama": "ILM TOFU",
+    "kategori": "Olahan Ikan",
+    "harga": 24000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "29",
+    "nama": "ILM ODENG",
+    "kategori": "Olahan Ikan",
+    "harga": 27000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "30",
+    "nama": "ILM KEMBANG CUMI",
+    "kategori": "Olahan Ikan",
+    "harga": 27000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "31",
+    "nama": "ODENG INDOMINA",
+    "kategori": "Olahan Ikan",
+    "harga": 21000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "32",
+    "nama": "CIDEA ODENG",
+    "kategori": "Olahan Ikan",
+    "harga": 30000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "33",
+    "nama": "ODENG SIADE",
+    "kategori": "Olahan Ikan",
+    "harga": 21000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "34",
+    "nama": "ODENG TEMEN LAUT",
+    "kategori": "Olahan Ikan",
+    "harga": 20000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "35",
+    "nama": "SOSIS OKEY 500G",
+    "kategori": "Sosis",
+    "harga": 22000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "36",
+    "nama": "SOSIS BON-BON 500G",
+    "kategori": "Sosis",
+    "harga": 19000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "37",
+    "nama": "SOSIS BON-BON 1KG",
+    "kategori": "Sosis",
+    "harga": 37000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "38",
+    "nama": "SOSIS GEBOY 500G",
+    "kategori": "Sosis",
+    "harga": 18000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "39",
+    "nama": "SOSIS GEBOY 1KG",
+    "kategori": "Sosis",
+    "harga": 36000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "40",
+    "nama": "SOSIS SALAM LONG 500G",
+    "kategori": "Sosis",
+    "harga": 19000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "41",
+    "nama": "SOSIS SALAM LONG 1KG",
+    "kategori": "Sosis",
+    "harga": 35000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "42",
+    "nama": "SOSIS BELFOODS ISI 31",
+    "kategori": "Sosis",
+    "harga": 35000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "43",
+    "nama": "SOSIS BELFOODS ISI 41",
+    "kategori": "Sosis",
+    "harga": 35000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "44",
+    "nama": "SOSIS KIMBO COCKTAIL 500G",
+    "kategori": "Sosis",
+    "harga": 32000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "45",
+    "nama": "SOSIS BANDONG COCKTAIL 500G",
+    "kategori": "Sosis",
+    "harga": 32000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "46",
+    "nama": "SOSIS AYAM HOHO 500G",
+    "kategori": "Sosis",
+    "harga": 18000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "47",
+    "nama": "NUGGET AYAM OKEY 500G",
+    "kategori": "Nugget",
+    "harga": 22000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "48",
+    "nama": "NUGGET STIK OKEY 500G",
+    "kategori": "Nugget",
+    "harga": 22000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "49",
+    "nama": "NUGGET AYAM KANZLER 500G",
+    "kategori": "Nugget",
+    "harga": 43000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "50",
+    "nama": "NUGGET AYAM KANZLER CRISPY 500G",
+    "kategori": "Nugget",
+    "harga": 43000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "51",
+    "nama": "NUGGET AYAM KANZLER SPICY 500G",
+    "kategori": "Nugget",
+    "harga": 43000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "52",
+    "nama": "NUGGET AYAM RICHEESE 450G",
+    "kategori": "Nugget",
+    "harga": 28000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "53",
+    "nama": "NUGGET SO ECO 500G",
+    "kategori": "Nugget",
+    "harga": 18000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "54",
+    "nama": "NUGGET SO ECO CRISPY 250G",
+    "kategori": "Nugget",
+    "harga": 10000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "55",
+    "nama": "NUGGET SO ECO CRISPY 450G",
+    "kategori": "Nugget",
+    "harga": 19000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "56",
+    "nama": "NUGGET SALAM CRISPY 250G",
+    "kategori": "Nugget",
+    "harga": 11000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "57",
+    "nama": "NUGGET SALAM 250G",
+    "kategori": "Nugget",
+    "harga": 11000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "58",
+    "nama": "INDOMINA BAKSO IKAN 500G",
+    "kategori": "Olahan Ikan",
+    "harga": 19000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "59",
+    "nama": "INDOMINA BAKSO UDANG 500G",
+    "kategori": "Olahan Ikan",
+    "harga": 19000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "60",
+    "nama": "INDOMINA OTAK-OTAK IKAN 500G",
+    "kategori": "Olahan Ikan",
+    "harga": 19000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "61",
+    "nama": "INDOMINA SALJU 500G",
+    "kategori": "Olahan Ikan",
+    "harga": 19000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "62",
+    "nama": "INDOMINA BAMBU 500G",
+    "kategori": "Olahan Ikan",
+    "harga": 21000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "63",
+    "nama": "INDOMINA BENTUK UDANG 500G",
+    "kategori": "Olahan Ikan",
+    "harga": 26000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "64",
+    "nama": "INDOMINA BENTUK BEBEK 500G",
+    "kategori": "Olahan Ikan",
+    "harga": 26000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "65",
+    "nama": "INDOMINA KAKI NAGA 500G",
+    "kategori": "Olahan Ikan",
+    "harga": 17000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "66",
+    "nama": "INDOMINA TEMPURA ISI 500G",
+    "kategori": "Olahan Ikan",
+    "harga": 15000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "67",
+    "nama": "INDOMINA CRAFSTIK 500G",
+    "kategori": "Olahan Ikan",
+    "harga": 24000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "68",
+    "nama": "INDOMINA TWOTWISTER 500G",
+    "kategori": "Olahan Ikan",
+    "harga": 24000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "69",
+    "nama": "INDOMINA BINTANG 500G",
+    "kategori": "Olahan Ikan",
+    "harga": 16000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "70",
+    "nama": "INDOMINA BAKSO MIX 500G",
+    "kategori": "Olahan Ikan",
+    "harga": 24000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "71",
+    "nama": "INDOMINA DUMPLING AYAM 500G",
+    "kategori": "Olahan Ikan",
+    "harga": 27000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "72",
+    "nama": "INDOMINA DUMPLING KEJU 500G",
+    "kategori": "Olahan Ikan",
+    "harga": 27000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "73",
+    "nama": "INDOMINA CHIKUWA 500G",
+    "kategori": "Olahan Ikan",
+    "harga": 27000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "74",
+    "nama": "MITRAKU BAKSO MIX 250G",
+    "kategori": "Olahan Ikan",
+    "harga": 15000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "75",
+    "nama": "MITRAKU BAKSO MIX 500G",
+    "kategori": "Olahan Ikan",
+    "harga": 28000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "76",
+    "nama": "MITRAKU CIKUWA LONG 1KG",
+    "kategori": "Olahan Ikan",
+    "harga": 56000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "77",
+    "nama": "MITRAKU SHRIMP TAIL 500G",
+    "kategori": "Olahan Ikan",
+    "harga": 27000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "78",
+    "nama": "CIDEA DUMPLING AYAM 500G",
+    "kategori": "Olahan Ikan",
+    "harga": 30000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "79",
+    "nama": "CIDEA DUMPLING KEJU 500G",
+    "kategori": "Olahan Ikan",
+    "harga": 30000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "80",
+    "nama": "CIDEA FISH CAKE 500G",
+    "kategori": "Olahan Ikan",
+    "harga": 30000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "81",
+    "nama": "CIDEA OTAK-OTAK SINGAPUR 500G",
+    "kategori": "Olahan Ikan",
+    "harga": 29000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "82",
+    "nama": "CIDEA OTAK-OTAK SINGAPUR 1KG",
+    "kategori": "Olahan Ikan",
+    "harga": 56000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "83",
+    "nama": "CIDEA DUO TWISTER 500G",
+    "kategori": "Olahan Ikan",
+    "harga": 27000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "84",
+    "nama": "CIDEA SALMON 500G",
+    "kategori": "Olahan Ikan",
+    "harga": 30000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "85",
+    "nama": "CIDEA CIKUWA MINI 500G",
+    "kategori": "Olahan Ikan",
+    "harga": 30000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "86",
+    "nama": "CIDEA CRAFSTIK 250G",
+    "kategori": "Olahan Ikan",
+    "harga": 19000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "87",
+    "nama": "CIDEA CRAFSTIK 1KG",
+    "kategori": "Olahan Ikan",
+    "harga": 56000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "88",
+    "nama": "BUMBU TOMYAM",
+    "kategori": "Bumbu",
+    "harga": 5000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "89",
+    "nama": "BUMBU BAKSO SONI",
+    "kategori": "Bumbu",
+    "harga": 8000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "90",
+    "nama": "BAKSO SONI 500G",
+    "kategori": "Bakso",
+    "harga": 40000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "91",
+    "nama": "ROTI BANDUNG",
+    "kategori": "Roti",
+    "harga": 6000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "92",
+    "nama": "ROTI GEMBUL ALL VARIAN",
+    "kategori": "Snack",
+    "harga": 25000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "93",
+    "nama": "BOLU SILIWANGI BLACK FOREST",
+    "kategori": "Snack",
+    "harga": 40000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "94",
+    "nama": "BOLU SILIWANGI TIRAMISU",
+    "kategori": "Snack",
+    "harga": 40000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "95",
+    "nama": "BOLU SILIWANGI BELGIAN CHOCOLATE",
+    "kategori": "Snack",
+    "harga": 40000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "96",
+    "nama": "BOLU SILIWANGI KEJU CEDAR",
+    "kategori": "Snack",
+    "harga": 40000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "97",
+    "nama": "BOLU SILIWANGI BLACK PINK",
+    "kategori": "Snack",
+    "harga": 40000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "98",
+    "nama": "BOLU SILIWANGI DUBAI PISTACHIO",
+    "kategori": "Snack",
+    "harga": 40000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "99",
+    "nama": "BOLU SILIWANGI MUSANG KING",
+    "kategori": "Snack",
+    "harga": 40000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "100",
+    "nama": "BOLU SILIWANGI RED VALVET",
+    "kategori": "Snack",
+    "harga": 40000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "101",
+    "nama": "BOLU SILIWANGI PANDAN WANGI",
+    "kategori": "Snack",
+    "harga": 40000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "102",
+    "nama": "BOLU SILIWANGI ALPUKAT MENTEGA",
+    "kategori": "Snack",
+    "harga": 40000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "103",
+    "nama": "BOLU SILIWANGI SUSU LEMBANG",
+    "kategori": "Snack",
+    "harga": 40000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "104",
+    "nama": "BOLU SILIWANGI MANGGA INDRAMAYU",
+    "kategori": "Snack",
+    "harga": 40000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "105",
+    "nama": "BOLU SILIWANGI DURIAN MONTONG",
+    "kategori": "Snack",
+    "harga": 40000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "106",
+    "nama": "BOLU SILIWANGI ORIGINAL LAPIS",
+    "kategori": "Snack",
+    "harga": 40000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "107",
+    "nama": "BOLU SILIWANGI BROWNIES COKLAT",
+    "kategori": "Snack",
+    "harga": 40000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "108",
+    "nama": "CIRENG RUJAK BREXCELLE ORI 300GR",
+    "kategori": "Snack",
+    "harga": 19000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "109",
+    "nama": "SAOS WONG SOLO",
+    "kategori": "Saos",
+    "harga": 3500,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "110",
+    "nama": "SAOS BUNGA CABE",
+    "kategori": "Saos",
+    "harga": 4000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "111",
+    "nama": "SAOS KIKO 1KG",
+    "kategori": "Saos",
+    "harga": 10000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "112",
+    "nama": "SAOS GORMET 1KG",
+    "kategori": "Saos",
+    "harga": 15000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "113",
+    "nama": "SAOS MCLEWIS",
+    "kategori": "Saos",
+    "harga": 15000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "114",
+    "nama": "KECAP TERATAI",
+    "kategori": "Saos",
+    "harga": 8000,
+    "foto": "",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "115",
+    "nama": "MINYAK KITA 1LITER",
+    "kategori": "Minyak",
+    "harga": 18000,
     "foto": "",
     "tersedia": true,
     "diarsipkan": false
