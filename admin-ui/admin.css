@@ -2,6 +2,54 @@ body {
   background: #f3f6fb;
 }
 
+.login-view {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.login-card {
+  width: min(100%, 420px);
+  padding: 30px;
+  background: #fff;
+  border: 1.5px solid #d5e0ee;
+  border-radius: 20px;
+  box-shadow: 0 8px 28px rgba(18, 55, 107, 0.1);
+}
+
+.login-card .logo {
+  justify-content: center;
+}
+
+.login-card h1 {
+  margin: 24px 0 6px;
+  text-align: center;
+  font-family: "Bricolage Grotesque", sans-serif;
+}
+
+.login-card > p {
+  margin: 0 0 20px;
+  color: var(--mute);
+  text-align: center;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.login-form button {
+  width: 100%;
+}
+
+.login-message {
+  margin: 0;
+  color: var(--red);
+  font-size: 0.9rem;
+}
+
 .admin-top {
   box-shadow: 0 2px 12px rgba(18, 55, 107, 0.16);
 }

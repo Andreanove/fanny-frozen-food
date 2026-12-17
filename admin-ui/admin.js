@@ -1,5 +1,4 @@
 let products = [];
-const CATS = ["Bakso", "Nugget", "Sosis", "Dimsum"];
 let selectedCategory = "Semua";
 const $ = id => document.getElementById(id);
 const rp = n => "Rp" + Number(n).toLocaleString("id-ID");
@@ -7,15 +6,25 @@ const rp = n => "Rp" + Number(n).toLocaleString("id-ID");
 async function fetchProducts() {
     try {
         const response = await fetch("/api/products");
+        if (response.status === 401) {
+            $("loginView").hidden = false;
+            $("adminApp").hidden = true;
+            return false;
+        }
         if (!response.ok) {
             const errData = await response.json().catch(() => ({}));
             const message = errData.error || `HTTP error! status: ${response.status}`;
             throw new Error(message);
         }
         products = await response.json();
+        $("loginView").hidden = true;
+        $("adminApp").hidden = false;
         render();
+        return true;
     } catch (err) {
         console.error("Gagal mengambil data produk:", err);
+        $("loginView").hidden = true;
+        $("adminApp").hidden = false;
 
         const tbody = document.getElementById("adminList");
         tbody.replaceChildren();
@@ -30,6 +39,7 @@ async function fetchProducts() {
 
         tr.appendChild(td);
         tbody.appendChild(tr);
+        return false;
     }
 }
 
@@ -148,7 +158,7 @@ function renderCategoryChips(list) {
     if (!container) return;
 
     const fragment = document.createDocumentFragment();
-    const options = ["Semua", ...CATS];
+    const options = ["Semua", ...new Set(list.map((item) => item.kategori))];
 
     options.forEach((cat) => {
         const count =
@@ -295,9 +305,6 @@ document.getElementById("adminList").addEventListener("click", async (e) => {
 });
 
 
-fetchProducts();
-checkGitStatus();
-
 $("q").addEventListener("input", render);
 
 const togglePanel = buka => {
@@ -431,6 +438,49 @@ statusButtons.forEach((btn) => {
     });
 });
 
+$("loginForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const message = $("loginMessage");
+    const submitButton = $("loginSubmit");
+    message.hidden = true;
+    submitButton.disabled = true;
+
+    try {
+        const response = await fetch("/api/login", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ password: $("adminPassword").value }),
+        });
+
+        if (!response.ok) {
+            message.textContent =
+                response.status === 401
+                    ? "Password admin salah."
+                    : `Login gagal (HTTP ${response.status}).`;
+            message.hidden = false;
+            return;
+        }
+
+        $("adminPassword").value = "";
+        const authenticated = await fetchProducts();
+        if (authenticated) {
+            await checkGitStatus();
+        } else if (!$("loginView").hidden) {
+            message.textContent = "Sesi login tidak diterima. Coba masuk kembali.";
+            message.hidden = false;
+        }
+    } catch (err) {
+        console.error("Gagal menghubungi server saat login:", err);
+        message.textContent = "Tidak dapat terhubung ke server.";
+        message.hidden = false;
+    } finally {
+        submitButton.disabled = false;
+    }
+});
+
 async function checkGitStatus() {
     const banner = $("gitBanner");
     if (!banner) return;
@@ -448,3 +498,7 @@ async function checkGitStatus() {
     banner.hidden = true;
     }
 }
+
+fetchProducts().then((authenticated) => {
+    if (authenticated) checkGitStatus();
+});

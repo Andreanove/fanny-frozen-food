@@ -33,6 +33,34 @@
       </symbol>
     </svg>
 
+    <main id="loginView" class="login-view">
+      <section class="login-card" aria-labelledby="loginTitle">
+        <div class="logo">
+          <i>
+            <svg style="color: var(--blue)"><use href="#fl" /></svg>
+          </i>
+          Fanny Frozen Food
+          <span class="badge-admin">Admin</span>
+        </div>
+        <h1 id="loginTitle">Masuk Admin</h1>
+        <p>Masukkan password administrator untuk mengelola produk.</p>
+        <form id="loginForm" class="login-form">
+          <div class="field">
+            <label for="adminPassword">Password Admin</label>
+            <input
+              type="password"
+              id="adminPassword"
+              autocomplete="current-password"
+              required
+            />
+          </div>
+          <p id="loginMessage" class="login-message" role="alert" hidden></p>
+          <button type="submit" class="cartbtn" id="loginSubmit">Masuk</button>
+        </form>
+      </section>
+    </main>
+
+    <div id="adminApp" hidden>
     <!-- Header ringkas tanpa hero section -->
     <div class="top admin-top">
       <div class="wrap">
@@ -176,12 +204,11 @@
 
           <div class="field">
             <label for="prodCat">Kategori *</label>
-            <select id="prodCat" required>
-              <option value="Bakso">Bakso</option>
-              <option value="Nugget">Nugget</option>
-              <option value="Sosis">Sosis</option>
-              <option value="Dimsum">Dimsum</option>
-            </select>
+            <input
+              type="text"
+              id="prodCat"
+              placeholder="Contoh: Sosis, Nugget, Bakso, Dimsum"
+              required>
           </div>
 
         <div class="field-row">
@@ -224,6 +251,7 @@
     </aside>
 
     <div class="toast" id="toast" role="status"></div>
+    </div>
     <script src="admin.js"></script>
   </body>
 </html>
