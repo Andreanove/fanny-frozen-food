@@ -4,7 +4,7 @@
     "nama": "BAKSO SAPI SALAM 500G",
     "kategori": "Bakso",
     "harga": 21000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/salam_sapi",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -13,7 +13,7 @@
     "nama": "BAKSO AYAM SALAM 500G",
     "kategori": "Bakso",
     "harga": 20000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/salam_ayam",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -22,7 +22,7 @@
     "nama": "BAKSO BUL-BUL URAT ISI 50",
     "kategori": "Bakso",
     "harga": 30000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/bul_bul",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -31,7 +31,7 @@
     "nama": "NUGGET AYAM SALAM 500G",
     "kategori": "Nugget",
     "harga": 20000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/nugget_salam",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -661,7 +661,7 @@
     "nama": "MITRAKU BAKSO MIX 250G",
     "kategori": "Olahan Ikan",
     "harga": 15000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/bm",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -670,7 +670,7 @@
     "nama": "MITRAKU BAKSO MIX 500G",
     "kategori": "Olahan Ikan",
     "harga": 28000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/bm",
     "tersedia": true,
     "diarsipkan": false
   },

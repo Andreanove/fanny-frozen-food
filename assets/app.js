@@ -1,31 +1,36 @@
-const WA = "6288267093579", MAX = 99, CATS = ["Bakso", "Nugget", "Sosis", "Dimsum"], ICON = { Semua: "🧊", Bakso: "🍢", Nugget: "🍗", Sosis: "🌭", Dimsum: "🥟" };
+const WA = "6288267093579", MAX = 99, ICON = { Semua: "🧊", Bakso: "🍢", Nugget: "🍗", Sosis: "🌭", Dimsum: "🥟", "Olahan Ikan": "🐟", Snack: "🍟", Roti: "🍞", Bumbu: "🧂", Minyak: "🫗", Saos: "🥫" };
+const CART_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h2l2.4 12.5a2 2 0 0 0 2 1.5h8.7a2 2 0 0 0 2-1.5L22 7H6" /><circle cx="10" cy="21" r="1" /><circle cx="19" cy="21" r="1" /></svg>';
 let pub = [], cat = "Semua", cart = {}, ship = "Diantar";
 try { cart = JSON.parse(localStorage.getItem("fff_cart") || "{}") || {} } catch (e) { cart = {} }
 const $ = id => document.getElementById(id);
 const rp = n => "Rp" + Number(n).toLocaleString("id-ID");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const toneClass = k => "t-" + String(k || "").trim().toLowerCase().replace(/\s+/g, "-");
+const getCats = () => [...new Set(pub.filter(p => !p.diarsipkan && p.kategori).map(p => p.kategori))].sort((a, b) => a.localeCompare(b, "id"));
 const save = () => { try { localStorage.setItem("fff_cart", JSON.stringify(cart)) } catch (e) { } };
 const toast = m => { const t = $("toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 2000) };
 const find = id => pub.find(p => p.id == id && !p.diarsipkan);
 const items = () => Object.entries(cart).map(([id, q]) => ({ p: find(id), q, id })).filter(i => i.p);
-const thumb = p => p.foto ? `<img src="${p.foto}" alt="">` : ICON[p.kategori] || "🧊";
+const thumb = p => p.foto ? `<img src="${esc(p.foto)}" alt="" onerror="this.remove()">` : ICON[p.kategori] || "🧊";
 
 function ctl(p) {
     const q = cart[p.id] || 0;
     if (!p.tersedia) return "";
     return q ? `<div class="qty"><button data-dec="${p.id}" aria-label="Kurangi">−</button><span>${q}</span><button data-inc="${p.id}" aria-label="Tambah">+</button></div>`
-        : `<button class="add" data-add="${p.id}" aria-label="Tambah ${esc(p.nama)}">+<i>Tambah</i></button>`
+        : `<button class="add" data-add="${esc(p.id)}" aria-label="Tambah ${esc(p.nama)} ke keranjang">${CART_ICON}</button>`
 }
 function renderChips() {
+    const cats = getCats();
+    if (cat !== "Semua" && !cats.includes(cat)) cat = "Semua";
     const n = c => pub.filter(p => !p.diarsipkan && (c === "Semua" || p.kategori === c)).length;
-    $("chips").innerHTML = ["Semua", ...CATS].map(c => `<button class="chip" data-cat="${c}" aria-pressed="${c === cat}"><span>${ICON[c]}</span>${c}<em>${n(c)}</em></button>`).join("")
+    $("chips").innerHTML = ["Semua", ...cats].map(c => `<button class="chip" data-cat="${esc(c)}" aria-pressed="${c === cat}"><span>${ICON[c] || "📦"}</span>${esc(c)}<em>${n(c)}</em></button>`).join("")
 }
 function renderGrid() {
     const q = $("q").value.trim().toLowerCase();
     const list = pub.filter(p => !p.diarsipkan && (cat === "Semua" || p.kategori === cat) && p.nama.toLowerCase().includes(q));
     $("secT").textContent = cat === "Semua" ? "Semua barang" : cat; $("secN").textContent = list.length + " barang";
-    $("grid").innerHTML = list.length ? list.map(p => `<article class="card ${p.tersedia ? "" : "off"}"><div class="info"><small>${p.kategori}</small><h3>${esc(p.nama)}</h3><span class="price">${rp(p.harga)}</span>${p.tersedia ? "" : '<span class="soldout">Sedang habis</span>'}</div>
-    <div class="pic t-${p.kategori}">${p.foto ? `<img src="${p.foto}" alt="${esc(p.nama)}">` : `<span class="emo">${ICON[p.kategori] || "🧊"}</span>`}<span class="ctl" data-ctl="${p.id}">${ctl(p)}</span></div></article>`).join("")
+    $("grid").innerHTML = list.length ? list.map(p => `<article class="card ${p.tersedia ? "" : "off"}"><div class="info"><small>${esc(p.kategori)}</small><h3>${esc(p.nama)}</h3><span class="price">${rp(p.harga)}</span>${p.tersedia ? `<div class="card-actions"><span class="ctl" data-ctl="${esc(p.id)}">${ctl(p)}</span><button class="card-checkout" data-checkout="${esc(p.id)}">${CART_ICON}<span>Check Out</span></button></div>` : '<span class="soldout">Sedang habis</span>'}</div>
+    <div class="pic ${toneClass(p.kategori)}"><span class="emo">${ICON[p.kategori] || "📦"}</span>${p.foto ? `<img src="${esc(p.foto)}" alt="${esc(p.nama)}" loading="lazy" onerror="this.remove()">` : ""}</div></article>`).join("")
         : `<div class="empty">Barang tidak ditemukan. Coba kata lain, atau pilih kategori Semua.</div>`
 }
 function syncCtl() { document.querySelectorAll("[data-ctl]").forEach(el => { const p = find(el.dataset.ctl); if (p) el.innerHTML = ctl(p) }) }
@@ -37,7 +42,7 @@ function renderCart() {
     renderFloat();
     const its = items();
     if (!its.length) { $("clist").innerHTML = `<div class="empty" style="padding:30px 0">Keranjang masih kosong. Pilih barang dari katalog dulu.</div>`; $("cfoot").innerHTML = ""; return }
-    $("clist").innerHTML = its.map(({ p, q, id }) => `<div class="row ${p.tersedia ? "" : "off"}"><div class="em t-${p.kategori}">${thumb(p)}</div>
+    $("clist").innerHTML = its.map(({ p, q, id }) => `<div class="row ${p.tersedia ? "" : "off"}"><div class="em ${toneClass(p.kategori)}">${thumb(p)}</div>
     <div class="t"><b>${esc(p.nama)}</b><small>${p.tersedia ? rp(p.harga) + " per item" : "Sedang habis, tidak ikut dipesan"}</small><button class="rm" data-del="${id}">Hapus</button></div>
     <div class="qty"><button data-dec="${id}" aria-label="Kurangi">−</button><span>${q}</span><button data-inc="${id}" aria-label="Tambah">+</button></div></div>`).join("");
     const keep = its.filter(i => i.p.tersedia), tot = keep.reduce((s, i) => s + i.q * i.p.harga, 0);
@@ -59,7 +64,11 @@ function buildWA() {
         `\n\nTotal: ${rp(tot)}\n(Harga final dikonfirmasi admin, belum termasuk ongkir)\n\nNama: ${nama}\nPengiriman: ${sh}` + (cn ? `\nCatatan: ${cn}` : "");
     const url = `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, long = url.length > 2000, ok = nama && keep.length && !long, a = $("wa");
     $("long").hidden = !long; a.setAttribute("aria-disabled", !ok);
-    a.textContent = ok ? "Kirim pesanan lewat WhatsApp" : !keep.length ? "Tidak ada barang tersedia" : long ? "Pesanan terlalu panjang" : "Isi nama dulu untuk lanjut";
+    const label = !keep.length ? "Tidak ada barang tersedia" : long ? "Pesanan terlalu panjang" : "Isi nama dulu untuk lanjut";
+    a.innerHTML = ok
+        ? `${CART_ICON}<span>Checkout</span>`
+        : label;
+    a.setAttribute("aria-label", ok ? "Checkout via WhatsApp" : label);
     ok ? a.href = url : a.removeAttribute("href")
 }
 function setQty(id, q) { q <= 0 ? delete cart[id] : cart[id] = Math.min(q, MAX); save(); syncCtl(); renderCart() }
@@ -69,6 +78,10 @@ document.addEventListener("click", e => {
     const t = e.target.closest("button"); if (!t) return; const d = t.dataset;
     if (d.cat) { cat = d.cat; renderChips(); renderGrid() }
     else if (d.add) { cart[d.add] = 1; save(); syncCtl(); renderCart() }
+    else if (d.checkout) {
+        if (!cart[d.checkout]) { cart[d.checkout] = 1; save(); syncCtl(); renderCart() }
+        panel(true)
+    }
     else if (d.inc) setQty(d.inc, (cart[d.inc] || 0) + 1);
     else if (d.dec) setQty(d.dec, (cart[d.dec] || 0) - 1);
     else if (d.del) setQty(d.del, 0);
