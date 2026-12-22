@@ -16,7 +16,7 @@ use std::{
     sync::Arc,
 };
 use tokio::sync::RwLock;
-use tower_http::services::ServeDir;
+use tower_http::services::{ServeDir, ServeFile};
 mod assets;
 mod publish;
 mod upload;
@@ -60,6 +60,11 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .merge(protected_api)
         .nest_service("/assets", ServeDir::new(repo_root.join("assets")))
         .nest_service("/images", ServeDir::new(repo_root.join("images")))
+        .route_service("/katalog", ServeFile::new(repo_root.join("index.html")))
+        .route_service(
+            "/products.json",
+            ServeFile::new(repo_root.join("products.json")),
+        )
         .fallback(assets::serve_admin_ui)
         .with_state(state);
 

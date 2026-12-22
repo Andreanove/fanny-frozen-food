@@ -11,10 +11,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/style.css" />
+    <link rel="stylesheet" href="assets/style.css?v=8" />
   </head>
   <body>
     <svg width="0" height="0" style="position: absolute">
@@ -30,87 +30,113 @@
           d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5"
         />
       </symbol>
+      <symbol
+        id="cart-icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M3 3h2l2.4 12.5a2 2 0 0 0 2 1.5h8.7a2 2 0 0 0 2-1.5L22 7H6" />
+        <circle cx="10" cy="21" r="1" />
+        <circle cx="19" cy="21" r="1" />
+      </symbol>
+      <symbol
+        id="search-icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+      >
+        <circle cx="11" cy="11" r="7" />
+        <path d="M20 20l-3.5-3.5" />
+      </symbol>
+      <symbol
+        id="wa-icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M20.3 11.6a8.2 8.2 0 0 1-12.1 7.2L3 20l1.2-4.7a8.2 8.2 0 1 1 16.1-3.7Z" />
+        <path d="M8.8 8.6c.2-.4.6-.5.9-.2l1.1 1.7c.2.3.1.6-.1.8l-.5.5c.5 1 1.3 1.8 2.3 2.3l.5-.5c.2-.2.5-.3.8-.1l1.7 1.1c.3.2.2.7-.2.9-.5.4-1.1.6-1.7.5-3-.5-5.8-3.3-6.3-6.3-.1-.6.1-1.2.5-1.7Z" />
+      </symbol>
     </svg>
-    <div class="top">
+    <div class="announce">
+      <div class="wrap">
+        <span>❄️ KATALOG ONLINE FANNY FROZEN FOOD · BELANJA MUDAH & CEPAT VIA WHATSAPP</span>
+      </div>
+    </div>
+    <header class="top">
       <div class="wrap">
         <div class="nav">
           <div class="logo">
             <i
-              ><svg style="color: var(--blue)"><use href="#fl" /></svg></i
-            >Fanny Frozen Food
+              ><img src="assets/logof3.png" width="40" height="40" /
+            ></i>
+            <div class="brand-text">
+              <strong>FANNY FROZEN</strong>
+              <small>FROZEN FOOD</small>
+            </div>
           </div>
-          <button class="cartbtn" id="openCart" aria-label="Buka keranjang">
-            Keranjang <b id="cnt">0</b>
-          </button>
+          <label class="search nav-search">
+            <input
+              id="q"
+              type="search"
+              placeholder="Cari sosis bakar jumbo, dimsum siomay, nugget krispi..."
+              aria-label="Cari barang"
+            />
+            <svg class="nav-icon" aria-hidden="true"><use href="#search-icon" /></svg>
+          </label>
+          <div class="nav-actions">
+            <button class="cartbtn" id="openCart" aria-label="Buka keranjang">
+              <svg class="nav-icon" aria-hidden="true"><use href="#cart-icon" /></svg>
+              <span>Keranjang</span>
+              <b id="cnt">0</b>
+            </button>
+            <a
+              class="wa-nav"
+              href="https://wa.me/6288267093579"
+              target="_blank"
+              rel="noopener"
+            >
+              <svg class="nav-icon" aria-hidden="true"><use href="#wa-icon" /></svg>
+              Hubungi Kami
+            </a>
+          </div>
         </div>
       </div>
-      <section class="hero" id="hero">
-        <svg
-          class="flake"
-          style="width: 90px; height: 90px; right: 8%; top: 30px"
-        >
-          <use href="#fl" />
-        </svg>
-        <svg
-          class="flake"
-          style="width: 46px; height: 46px; right: 26%; bottom: 80px"
-        >
-          <use href="#fl" />
-        </svg>
-        <svg
-          class="flake"
-          style="width: 60px; height: 60px; left: 52%; top: 12px; opacity: 0.1"
-        >
-          <use href="#fl" />
-        </svg>
-        <div class="wrap">
-          <h1>Pesan frozen food, <span>tanpa ketik satu-satu.</span></h1>
-          <p>
-            Pilih barang, atur jumlah, lalu kirim ke WhatsApp toko. Pembayaran
-            dan ongkir tetap dibahas langsung dengan admin.
-          </p>
-        </div>
-        <svg class="wave" viewBox="0 0 1200 44" preserveAspectRatio="none">
-          <path
-            d="M0 44V20C150 0 300 40 450 28S750 0 900 14s210 20 300 6v24z"
-            fill="#fff"
-          />
-        </svg>
-      </section>
-    </div>
+    </header>
 
     <main id="buyer">
       <div class="wrap">
-        <div class="shell">
-          <aside class="side">
-            <h2>Kategori</h2>
-            <div class="chips" id="chips"></div>
-          </aside>
-          <section class="content">
-            <label class="search"
-              ><svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-              >
-                <circle cx="11" cy="11" r="7" />
-                <path d="M20 20l-3.5-3.5" />
-              </svg>
-              <input
-                id="q"
-                type="search"
-                placeholder="Cari barang, misalnya bakso"
-                aria-label="Cari barang"
-            /></label>
-            <div class="sec">
-              <h2 id="secT">Semua barang</h2>
-              <small id="secN"></small>
-            </div>
-            <div class="grid" id="grid"></div>
-          </section>
-        </div>
+        <section class="hero-card" id="hero">
+          <svg class="flake" style="width: 130px; height: 130px; right: 28px; top: 50%; transform: translateY(-50%)">
+            <use href="#fl" />
+          </svg>
+          <h1>Selamat Datang di Fanny Frozen Food</h1>
+          <p>
+            Temukan berbagai pilihan frozen food lengkap, praktis, dan dekat dari rumah Anda.
+            Pesan langsung lewat WhatsApp tanpa ketik satu-satu.
+          </p>
+        </section>
+
+        <section class="cat-bar" aria-label="Kategori produk">
+          <div class="sec">
+            <h2 id="secT">Kategori Produk</h2>
+            <small id="secN"></small>
+          </div>
+          <div class="chips" id="chips"></div>
+        </section>
+
+        <section class="content">
+          <div class="grid" id="grid"></div>
+        </section>
       </div>
       <div class="float" id="float" hidden>
         <button id="floatBtn">
@@ -129,6 +155,6 @@
       <div id="cfoot"></div>
     </aside>
     <div class="toast" id="toast" role="status"></div>
-    <script src="assets/app.js"></script>
+    <script src="assets/app.js?v=5"></script>
   </body>
 </html>
