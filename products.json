@@ -40,7 +40,7 @@
     "nama": "NUGGET STIK SALAM 500G",
     "kategori": "Nugget",
     "harga": 20000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/stik_salam",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -49,7 +49,7 @@
     "nama": "SOSIS SAPI MANTAP",
     "kategori": "Sosis",
     "harga": 17000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/sapi_mantap",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -58,16 +58,16 @@
     "nama": "SOSIS SALAM BAKAR",
     "kategori": "Sosis",
     "harga": 28000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/salam_bakar",
     "tersedia": true,
     "diarsipkan": false
   },
   {
     "id": "8",
-    "nama": "DIMSUM AYAM ISI 10",
+    "nama": "DIMSUM IKAN SAKANA",
     "kategori": "Dimsum",
-    "harga": 16000,
-    "foto": "",
+    "harga": 30000,
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/dimsum_sakana",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -85,7 +85,7 @@
     "nama": "BAKSO WARISAN ISI 50",
     "kategori": "Bakso",
     "harga": 26000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/warisan_merah",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -112,7 +112,7 @@
     "nama": "BAKSO WARISAN UNGGU ISI 50",
     "kategori": "Bakso",
     "harga": 24000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/warisan_unggu",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -121,7 +121,7 @@
     "nama": "BAKSO WARISAN UNGGU ISI 25",
     "kategori": "Bakso",
     "harga": 21000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/isi_25",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -130,7 +130,7 @@
     "nama": "BAKSO WARISAN TENIS ISI 25",
     "kategori": "Bakso",
     "harga": 29000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/tenis_25",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -139,7 +139,7 @@
     "nama": "BAKSO WARISAN TENIS ISI 5",
     "kategori": "Bakso",
     "harga": 7000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/tenis_isi_5",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -148,7 +148,7 @@
     "nama": "BAKSO SAPI BMS ISI 50",
     "kategori": "Bakso",
     "harga": 24000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/bms",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -157,7 +157,7 @@
     "nama": "BAKSO KOMBINASI 86 ISI 100",
     "kategori": "Bakso",
     "harga": 25000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/86",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -175,7 +175,7 @@
     "nama": "BAKSO SAPI KIRANA DAGING",
     "kategori": "Bakso",
     "harga": 26000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/kirana_daging",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -184,7 +184,7 @@
     "nama": "BAKSO SAPI KIRANA MERCON",
     "kategori": "Bakso",
     "harga": 28000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/kirana_mercon",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -193,7 +193,7 @@
     "nama": "BAKSO WARISAN JUMBO ISI 5",
     "kategori": "Bakso",
     "harga": 18000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/warisan_jumbo",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -310,7 +310,7 @@
     "nama": "SOSIS OKEY 500G",
     "kategori": "Sosis",
     "harga": 22000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/okey",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -319,7 +319,7 @@
     "nama": "SOSIS BON-BON 500G",
     "kategori": "Sosis",
     "harga": 19000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/bon_bon",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -328,7 +328,7 @@
     "nama": "SOSIS BON-BON 1KG",
     "kategori": "Sosis",
     "harga": 37000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/bon_1kg",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -337,7 +337,7 @@
     "nama": "SOSIS GEBOY 500G",
     "kategori": "Sosis",
     "harga": 18000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/geboy",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -346,7 +346,7 @@
     "nama": "SOSIS GEBOY 1KG",
     "kategori": "Sosis",
     "harga": 36000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/geboy_1kg",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -355,7 +355,7 @@
     "nama": "SOSIS SALAM LONG 500G",
     "kategori": "Sosis",
     "harga": 19000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/salam_long",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -364,7 +364,7 @@
     "nama": "SOSIS SALAM LONG 1KG",
     "kategori": "Sosis",
     "harga": 35000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/salam_long_1kg",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -373,7 +373,7 @@
     "nama": "SOSIS BELFOODS ISI 31",
     "kategori": "Sosis",
     "harga": 35000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/bf_31",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -382,7 +382,7 @@
     "nama": "SOSIS BELFOODS ISI 41",
     "kategori": "Sosis",
     "harga": 35000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/bf_isi_41",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -391,7 +391,7 @@
     "nama": "SOSIS KIMBO COCKTAIL 500G",
     "kategori": "Sosis",
     "harga": 32000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/kimbo",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -400,7 +400,7 @@
     "nama": "SOSIS BANDONG COCKTAIL 500G",
     "kategori": "Sosis",
     "harga": 32000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/bandong",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -409,7 +409,7 @@
     "nama": "SOSIS AYAM HOHO 500G",
     "kategori": "Sosis",
     "harga": 18000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/hoho",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -417,8 +417,8 @@
     "id": "47",
     "nama": "NUGGET AYAM OKEY 500G",
     "kategori": "Nugget",
-    "harga": 22000,
-    "foto": "",
+    "harga": 24000,
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/n_okey",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -426,8 +426,8 @@
     "id": "48",
     "nama": "NUGGET STIK OKEY 500G",
     "kategori": "Nugget",
-    "harga": 22000,
-    "foto": "",
+    "harga": 24000,
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/n_stik",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -436,7 +436,7 @@
     "nama": "NUGGET AYAM KANZLER 500G",
     "kategori": "Nugget",
     "harga": 43000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/ori",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -445,7 +445,7 @@
     "nama": "NUGGET AYAM KANZLER CRISPY 500G",
     "kategori": "Nugget",
     "harga": 43000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/crispy",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -454,7 +454,7 @@
     "nama": "NUGGET AYAM KANZLER SPICY 500G",
     "kategori": "Nugget",
     "harga": 43000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/spicy",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -462,8 +462,8 @@
     "id": "52",
     "nama": "NUGGET AYAM RICHEESE 450G",
     "kategori": "Nugget",
-    "harga": 28000,
-    "foto": "",
+    "harga": 30000,
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/n_ricis",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -472,7 +472,7 @@
     "nama": "NUGGET SO ECO 500G",
     "kategori": "Nugget",
     "harga": 18000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/so_eco",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -481,7 +481,7 @@
     "nama": "NUGGET SO ECO CRISPY 250G",
     "kategori": "Nugget",
     "harga": 10000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/cripy_250",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -490,7 +490,7 @@
     "nama": "NUGGET SO ECO CRISPY 450G",
     "kategori": "Nugget",
     "harga": 19000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/crispy_450",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -499,7 +499,7 @@
     "nama": "NUGGET SALAM CRISPY 250G",
     "kategori": "Nugget",
     "harga": 11000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/salam_cripsy",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -508,7 +508,7 @@
     "nama": "NUGGET SALAM 250G",
     "kategori": "Nugget",
     "harga": 11000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/salam_250",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -787,7 +787,7 @@
     "nama": "BUMBU TOMYAM",
     "kategori": "Bumbu",
     "harga": 5000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/tomyam",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -796,7 +796,7 @@
     "nama": "BUMBU BAKSO SONI",
     "kategori": "Bumbu",
     "harga": 8000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/bsoni",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -832,7 +832,7 @@
     "nama": "BOLU SILIWANGI BLACK FOREST",
     "kategori": "Snack",
     "harga": 40000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/black",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -841,7 +841,7 @@
     "nama": "BOLU SILIWANGI TIRAMISU",
     "kategori": "Snack",
     "harga": 40000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/tiramisu",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -850,7 +850,7 @@
     "nama": "BOLU SILIWANGI BELGIAN CHOCOLATE",
     "kategori": "Snack",
     "harga": 40000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/belgian",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -859,7 +859,7 @@
     "nama": "BOLU SILIWANGI KEJU CEDAR",
     "kategori": "Snack",
     "harga": 40000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/keju",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -868,7 +868,7 @@
     "nama": "BOLU SILIWANGI BLACK PINK",
     "kategori": "Snack",
     "harga": 40000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/pink",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -877,7 +877,7 @@
     "nama": "BOLU SILIWANGI DUBAI PISTACHIO",
     "kategori": "Snack",
     "harga": 40000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/dubai",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -886,7 +886,7 @@
     "nama": "BOLU SILIWANGI MUSANG KING",
     "kategori": "Snack",
     "harga": 40000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/durian",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -895,7 +895,7 @@
     "nama": "BOLU SILIWANGI RED VALVET",
     "kategori": "Snack",
     "harga": 40000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/red",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -904,7 +904,7 @@
     "nama": "BOLU SILIWANGI PANDAN WANGI",
     "kategori": "Snack",
     "harga": 40000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/pandan",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -913,7 +913,7 @@
     "nama": "BOLU SILIWANGI ALPUKAT MENTEGA",
     "kategori": "Snack",
     "harga": 40000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/alpukat",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -922,7 +922,7 @@
     "nama": "BOLU SILIWANGI SUSU LEMBANG",
     "kategori": "Snack",
     "harga": 40000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/susu",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -931,7 +931,7 @@
     "nama": "BOLU SILIWANGI MANGGA INDRAMAYU",
     "kategori": "Snack",
     "harga": 40000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/indramayu",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -940,7 +940,7 @@
     "nama": "BOLU SILIWANGI DURIAN MONTONG",
     "kategori": "Snack",
     "harga": 40000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/durian",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -949,7 +949,7 @@
     "nama": "BOLU SILIWANGI ORIGINAL LAPIS",
     "kategori": "Snack",
     "harga": 40000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/lapis",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -958,7 +958,7 @@
     "nama": "BOLU SILIWANGI BROWNIES COKLAT",
     "kategori": "Snack",
     "harga": 40000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/brownis",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -967,7 +967,7 @@
     "nama": "CIRENG RUJAK BREXCELLE ORI 300GR",
     "kategori": "Snack",
     "harga": 19000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/cireng",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -976,7 +976,7 @@
     "nama": "SAOS WONG SOLO",
     "kategori": "Saos",
     "harga": 3500,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/solo",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -985,7 +985,7 @@
     "nama": "SAOS BUNGA CABE",
     "kategori": "Saos",
     "harga": 4000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/cabe",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -994,7 +994,7 @@
     "nama": "SAOS KIKO 1KG",
     "kategori": "Saos",
     "harga": 10000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/kiko",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -1003,7 +1003,7 @@
     "nama": "SAOS GORMET 1KG",
     "kategori": "Saos",
     "harga": 15000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/gormet",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -1012,7 +1012,7 @@
     "nama": "SAOS MCLEWIS",
     "kategori": "Saos",
     "harga": 15000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/lewis",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -1021,7 +1021,7 @@
     "nama": "KECAP TERATAI",
     "kategori": "Saos",
     "harga": 8000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/teratai",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -1030,7 +1030,16 @@
     "nama": "MINYAK KITA 1LITER",
     "kategori": "Minyak",
     "harga": 18000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/kita",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "116",
+    "nama": "MCLEWIS HOT",
+    "kategori": "Saos",
+    "harga": 15000,
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/lewis_hot",
     "tersedia": true,
     "diarsipkan": false
   }
