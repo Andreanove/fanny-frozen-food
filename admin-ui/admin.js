@@ -499,6 +499,9 @@ async function checkGitStatus() {
     }
 }
 
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+window.scrollTo(0, 0);
+
 fetchProducts().then((authenticated) => {
     if (authenticated) checkGitStatus();
 });
