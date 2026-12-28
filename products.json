@@ -109,7 +109,7 @@
   },
   {
     "id": "13",
-    "nama": "BAKSO WARISAN UNGGU ISI 50",
+    "nama": "BAKSO WARISAN UNGU ISI 50",
     "kategori": "Bakso",
     "harga": 24000,
     "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/warisan_unggu",
@@ -118,7 +118,7 @@
   },
   {
     "id": "14",
-    "nama": "BAKSO WARISAN UNGGU ISI 25",
+    "nama": "BAKSO WARISAN UNGU ISI 25",
     "kategori": "Bakso",
     "harga": 21000,
     "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/isi_25",
@@ -165,7 +165,7 @@
     "id": "19",
     "nama": "BAKSO GORENG FAMILLY",
     "kategori": "Bakso",
-    "harga": 15000,
+    "harga": 16000,
     "foto": "",
     "tersedia": true,
     "diarsipkan": false
@@ -174,7 +174,7 @@
     "id": "20",
     "nama": "BAKSO SAPI KIRANA DAGING",
     "kategori": "Bakso",
-    "harga": 26000,
+    "harga": 24000,
     "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/kirana_daging",
     "tersedia": true,
     "diarsipkan": false
@@ -283,7 +283,7 @@
     "nama": "CIDEA ODENG",
     "kategori": "Olahan Ikan",
     "harga": 30000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/odeng",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -679,7 +679,7 @@
     "nama": "MITRAKU CIKUWA LONG 1KG",
     "kategori": "Olahan Ikan",
     "harga": 56000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/long",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -688,7 +688,7 @@
     "nama": "MITRAKU SHRIMP TAIL 500G",
     "kategori": "Olahan Ikan",
     "harga": 27000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/tail",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -697,7 +697,7 @@
     "nama": "CIDEA DUMPLING AYAM 500G",
     "kategori": "Olahan Ikan",
     "harga": 30000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/ayam",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -706,7 +706,7 @@
     "nama": "CIDEA DUMPLING KEJU 500G",
     "kategori": "Olahan Ikan",
     "harga": 30000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/ckeju",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -715,7 +715,7 @@
     "nama": "CIDEA FISH CAKE 500G",
     "kategori": "Olahan Ikan",
     "harga": 30000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/cake",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -724,7 +724,7 @@
     "nama": "CIDEA OTAK-OTAK SINGAPUR 500G",
     "kategori": "Olahan Ikan",
     "harga": 29000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/otak",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -733,7 +733,7 @@
     "nama": "CIDEA OTAK-OTAK SINGAPUR 1KG",
     "kategori": "Olahan Ikan",
     "harga": 56000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/otak_1kg",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -742,7 +742,7 @@
     "nama": "CIDEA DUO TWISTER 500G",
     "kategori": "Olahan Ikan",
     "harga": 27000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/duo",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -751,7 +751,7 @@
     "nama": "CIDEA SALMON 500G",
     "kategori": "Olahan Ikan",
     "harga": 30000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/salmon",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -760,7 +760,7 @@
     "nama": "CIDEA CIKUWA MINI 500G",
     "kategori": "Olahan Ikan",
     "harga": 30000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/mini",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -769,7 +769,7 @@
     "nama": "CIDEA CRAFSTIK 250G",
     "kategori": "Olahan Ikan",
     "harga": 19000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/250",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -778,7 +778,7 @@
     "nama": "CIDEA CRAFSTIK 1KG",
     "kategori": "Olahan Ikan",
     "harga": 56000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/1_kg",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -802,10 +802,10 @@
   },
   {
     "id": "90",
-    "nama": "BAKSO SONI 500G",
+    "nama": "BAKSO SONI 750G",
     "kategori": "Bakso",
     "harga": 40000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/bakso_soni",
     "tersedia": true,
     "diarsipkan": false
   },
