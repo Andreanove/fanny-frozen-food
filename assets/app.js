@@ -1,4 +1,4 @@
-const WA = "6288267093579", MAX = 99, ICON = { Semua: "🧊", Bakso: "🍢", Nugget: "🍗", Sosis: "🌭", Dimsum: "🥟", "Olahan Ikan": "🐟", Snack: "🍟", Roti: "🍞", Bumbu: "🧂", Minyak: "🫗", Saos: "🥫" };
+const WA = "6281271104109", MAX = 99, ICON = { Semua: "🧊", Bakso: "🍢", Nugget: "🍗", Sosis: "🌭", Dimsum: "🥟", "Olahan Ikan": "🐟", Snack: "🍟", Roti: "🍞", Bumbu: "🧂", Minyak: "🫗", Saos: "🥫" };
 const CART_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h2l2.4 12.5a2 2 0 0 0 2 1.5h8.7a2 2 0 0 0 2-1.5L22 7H6" /><circle cx="10" cy="21" r="1" /><circle cx="19" cy="21" r="1" /></svg>';
 let pub = [], cat = "Semua", cart = {}, ship = "Diantar";
 try { cart = JSON.parse(localStorage.getItem("fff_cart") || "{}") || {} } catch (e) { cart = {} }
@@ -108,5 +108,8 @@ async function loadProducts() {
         $("grid").innerHTML = `<div class="empty">Gagal memuat katalog produk.</div>`;
     }
 }
+
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+window.scrollTo(0, 0);
 
 loadProducts();

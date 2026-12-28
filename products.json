@@ -94,7 +94,7 @@
     "nama": "ROTI BURGER",
     "kategori": "Roti",
     "harga": 6000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/burger",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -109,7 +109,7 @@
   },
   {
     "id": "13",
-    "nama": "BAKSO WARISAN UNGGU ISI 50",
+    "nama": "BAKSO WARISAN UNGU ISI 50",
     "kategori": "Bakso",
     "harga": 24000,
     "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/warisan_unggu",
@@ -118,7 +118,7 @@
   },
   {
     "id": "14",
-    "nama": "BAKSO WARISAN UNGGU ISI 25",
+    "nama": "BAKSO WARISAN UNGU ISI 25",
     "kategori": "Bakso",
     "harga": 21000,
     "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/isi_25",
@@ -165,7 +165,7 @@
     "id": "19",
     "nama": "BAKSO GORENG FAMILLY",
     "kategori": "Bakso",
-    "harga": 15000,
+    "harga": 16000,
     "foto": "",
     "tersedia": true,
     "diarsipkan": false
@@ -174,7 +174,7 @@
     "id": "20",
     "nama": "BAKSO SAPI KIRANA DAGING",
     "kategori": "Bakso",
-    "harga": 26000,
+    "harga": 24000,
     "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/kirana_daging",
     "tersedia": true,
     "diarsipkan": false
@@ -237,7 +237,7 @@
     "id": "27",
     "nama": "ILM STIK ES KRIM",
     "kategori": "Olahan Ikan",
-    "harga": 16000,
+    "harga": 15000,
     "foto": "",
     "tersedia": true,
     "diarsipkan": false
@@ -246,7 +246,7 @@
     "id": "28",
     "nama": "ILM TOFU",
     "kategori": "Olahan Ikan",
-    "harga": 24000,
+    "harga": 25000,
     "foto": "",
     "tersedia": true,
     "diarsipkan": false
@@ -255,7 +255,7 @@
     "id": "29",
     "nama": "ILM ODENG",
     "kategori": "Olahan Ikan",
-    "harga": 27000,
+    "harga": 26000,
     "foto": "",
     "tersedia": true,
     "diarsipkan": false
@@ -283,7 +283,7 @@
     "nama": "CIDEA ODENG",
     "kategori": "Olahan Ikan",
     "harga": 30000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/odeng",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -309,7 +309,7 @@
     "id": "35",
     "nama": "SOSIS OKEY 500G",
     "kategori": "Sosis",
-    "harga": 22000,
+    "harga": 24000,
     "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/okey",
     "tersedia": true,
     "diarsipkan": false
@@ -453,7 +453,7 @@
     "id": "51",
     "nama": "NUGGET AYAM KANZLER SPICY 500G",
     "kategori": "Nugget",
-    "harga": 43000,
+    "harga": 46000,
     "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/spicy",
     "tersedia": true,
     "diarsipkan": false
@@ -624,7 +624,7 @@
     "id": "70",
     "nama": "INDOMINA BAKSO MIX 500G",
     "kategori": "Olahan Ikan",
-    "harga": 24000,
+    "harga": 26000,
     "foto": "",
     "tersedia": true,
     "diarsipkan": false
@@ -679,7 +679,7 @@
     "nama": "MITRAKU CIKUWA LONG 1KG",
     "kategori": "Olahan Ikan",
     "harga": 56000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/long",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -687,8 +687,8 @@
     "id": "77",
     "nama": "MITRAKU SHRIMP TAIL 500G",
     "kategori": "Olahan Ikan",
-    "harga": 27000,
-    "foto": "",
+    "harga": 30000,
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/tail",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -697,7 +697,7 @@
     "nama": "CIDEA DUMPLING AYAM 500G",
     "kategori": "Olahan Ikan",
     "harga": 30000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/ayam",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -706,7 +706,7 @@
     "nama": "CIDEA DUMPLING KEJU 500G",
     "kategori": "Olahan Ikan",
     "harga": 30000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/ckeju",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -715,7 +715,7 @@
     "nama": "CIDEA FISH CAKE 500G",
     "kategori": "Olahan Ikan",
     "harga": 30000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/cake",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -724,7 +724,7 @@
     "nama": "CIDEA OTAK-OTAK SINGAPUR 500G",
     "kategori": "Olahan Ikan",
     "harga": 29000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/otak",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -732,8 +732,8 @@
     "id": "82",
     "nama": "CIDEA OTAK-OTAK SINGAPUR 1KG",
     "kategori": "Olahan Ikan",
-    "harga": 56000,
-    "foto": "",
+    "harga": 55000,
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/otak_1kg",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -742,7 +742,7 @@
     "nama": "CIDEA DUO TWISTER 500G",
     "kategori": "Olahan Ikan",
     "harga": 27000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/duo",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -751,7 +751,7 @@
     "nama": "CIDEA SALMON 500G",
     "kategori": "Olahan Ikan",
     "harga": 30000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/salmon",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -760,7 +760,7 @@
     "nama": "CIDEA CIKUWA MINI 500G",
     "kategori": "Olahan Ikan",
     "harga": 30000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/mini",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -768,8 +768,8 @@
     "id": "86",
     "nama": "CIDEA CRAFSTIK 250G",
     "kategori": "Olahan Ikan",
-    "harga": 19000,
-    "foto": "",
+    "harga": 17000,
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/250",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -777,8 +777,8 @@
     "id": "87",
     "nama": "CIDEA CRAFSTIK 1KG",
     "kategori": "Olahan Ikan",
-    "harga": 56000,
-    "foto": "",
+    "harga": 54000,
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/1_kg",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -786,7 +786,7 @@
     "id": "88",
     "nama": "BUMBU TOMYAM",
     "kategori": "Bumbu",
-    "harga": 5000,
+    "harga": 6000,
     "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/tomyam",
     "tersedia": true,
     "diarsipkan": false
@@ -796,16 +796,16 @@
     "nama": "BUMBU BAKSO SONI",
     "kategori": "Bumbu",
     "harga": 8000,
-    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/bsoni",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/b_soni",
     "tersedia": true,
     "diarsipkan": false
   },
   {
     "id": "90",
-    "nama": "BAKSO SONI 500G",
+    "nama": "BAKSO SONI 750G",
     "kategori": "Bakso",
     "harga": 40000,
-    "foto": "",
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/bakso_soni",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -814,16 +814,7 @@
     "nama": "ROTI BANDUNG",
     "kategori": "Roti",
     "harga": 6000,
-    "foto": "",
-    "tersedia": true,
-    "diarsipkan": false
-  },
-  {
-    "id": "92",
-    "nama": "ROTI GEMBUL ALL VARIAN",
-    "kategori": "Snack",
-    "harga": 25000,
-    "foto": "",
+    "foto": " https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/bandung",
     "tersedia": true,
     "diarsipkan": false
   },
@@ -993,7 +984,7 @@
     "id": "111",
     "nama": "SAOS KIKO 1KG",
     "kategori": "Saos",
-    "harga": 10000,
+    "harga": 11000,
     "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/kiko",
     "tersedia": true,
     "diarsipkan": false
@@ -1011,7 +1002,7 @@
     "id": "113",
     "nama": "SAOS MCLEWIS",
     "kategori": "Saos",
-    "harga": 15000,
+    "harga": 13000,
     "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/lewis",
     "tersedia": true,
     "diarsipkan": false
@@ -1040,6 +1031,168 @@
     "kategori": "Saos",
     "harga": 15000,
     "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/lewis_hot",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "117",
+    "nama": "DAGING SLICE BERLEMAK 500G",
+    "kategori": "Daging",
+    "harga": 65000,
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/lemak",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "118",
+    "nama": "DAGING SLICE LOW FAT 500 GR",
+    "kategori": "Daging",
+    "harga": 70000,
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/nolemak",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "119",
+    "nama": "DAGING AYAM FILLET 1KG",
+    "kategori": "Daging",
+    "harga": 70000,
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/slice",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "120",
+    "nama": "DAGING AYAM FILLET 1/2KG",
+    "kategori": "Daging",
+    "harga": 35000,
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/slice",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "123",
+    "nama": "DAGING AYAM FILLET 250G",
+    "kategori": "Daging",
+    "harga": 18000,
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/slice",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "124",
+    "nama": "SOSIS BAKAR SMOKE RICHEESE 360G ISI 6 BUAH",
+    "kategori": "Sosis",
+    "harga": 30000,
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/smoke",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "125",
+    "nama": "NUGGET AYAM KARAAGE RICHEESE 410G",
+    "kategori": "Nugget",
+    "harga": 28000,
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/karage",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "126",
+    "nama": "NUGGET RICHEESE BUBBLE 450G",
+    "kategori": "Nugget",
+    "harga": 30000,
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/bubble",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "127",
+    "nama": "ROTI BURGER WIJEN",
+    "kategori": "Roti",
+    "harga": 7000,
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/wijen",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "128",
+    "nama": "JAMUR ENOKI",
+    "kategori": "Jamur",
+    "harga": 5000,
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/enoki",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "129",
+    "nama": "JAMUR SIMEJI COKLAT",
+    "kategori": "Jamur",
+    "harga": 12000,
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/simejic",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "130",
+    "nama": "JAMUR SIMEJI PUTIH",
+    "kategori": "Jamur",
+    "harga": 12000,
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/simejip",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "131",
+    "nama": "ROTI GEMBUL COKLAT OVOMALTIN",
+    "kategori": "Snack",
+    "harga": 25000,
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/ovomaltin",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "132",
+    "nama": "ROTI GEMBUL KACANG ALMON",
+    "kategori": "Snack",
+    "harga": 25000,
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/almon",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "133",
+    "nama": "ROTI GEMBUL SUSU KEJU",
+    "kategori": "Snack",
+    "harga": 25000,
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/susu_keju",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "134",
+    "nama": "ROTI GEMBUL COKLAT KACANG",
+    "kategori": "Snack",
+    "harga": 25000,
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/coklatkacang",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "135",
+    "nama": "ROTI GEMBUL MESES WARNA",
+    "kategori": "Snack",
+    "harga": 25000,
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/meses_warna",
+    "tersedia": true,
+    "diarsipkan": false
+  },
+  {
+    "id": "136",
+    "nama": "ROTI GEMBUL MESES COKLAT",
+    "kategori": "Snack",
+    "harga": 25000,
+    "foto": "https://res.cloudinary.com/yh4oetnw/image/upload/f_auto,q_auto/mesescoklat",
     "tersedia": true,
     "diarsipkan": false
   }
