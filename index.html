@@ -14,7 +14,7 @@
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/style.css?v=8" />
+    <link rel="stylesheet" href="assets/style.css?v=10" />
   </head>
   <body>
     <svg width="0" height="0" style="position: absolute">
@@ -148,13 +148,16 @@
     <div class="scrim" id="scrim"></div>
     <aside class="panel" id="panel" aria-label="Keranjang belanja">
       <div class="ph">
-        <h2>Keranjang kamu</h2>
+        <div class="ph-title">
+          <h2>KERANJANG BELANJA</h2>
+          <small id="cartMeta">0 jenis · 0 produk</small>
+        </div>
         <button class="x" id="closeCart" aria-label="Tutup">✕</button>
       </div>
       <div class="clist" id="clist"></div>
       <div id="cfoot"></div>
     </aside>
     <div class="toast" id="toast" role="status"></div>
-    <script src="assets/app.js?v=5"></script>
+    <script src="assets/app.js?v=8"></script>
   </body>
 </html>
